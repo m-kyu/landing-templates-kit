@@ -1412,7 +1412,7 @@ select.status{
       '<div><dt>패키지</dt><dd>' + esc(o.packageName || PKG_NAMES[o.package] || '—') + '</dd></div>' +
       '<div><dt>도메인</dt><dd>' + esc(domainTxt) + '</dd></div>' +
       '<div><dt>요청사항</dt><dd>' + esc(o.message || '—') + '</dd></div>' +
-      '<div><dt>접수경로</dt><dd>' + esc(o.source === 'store' ? '판매 프론트(store.html)' : '직접 입력') + '</dd></div>' +
+      '<div><dt>접수경로</dt><dd>' + esc(o.sample ? '샘플 데이터' : (o.source === 'store' ? '판매 프론트(store.html)' : '직접 입력')) + '</dd></div>' +
       (o.linkedSiteId ? '<div><dt>납품 기록</dt><dd>전환 완료</dd></div>' : '');
     $('#oStatus').value = o.status;
     $('#oPackage').value = o.package || 'allin';
