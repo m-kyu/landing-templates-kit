@@ -3,6 +3,9 @@
 빌드 도구 없이 바로 쓰는 반응형 랜딩페이지 템플릿 모음입니다.
 파일 하나에 HTML · CSS · JavaScript가 모두 들어 있어, 열어서 고치고 그대로 배포할 수 있습니다.
 
+**라이브 데모:** https://m-kyu.github.io/landing-templates-kit/  
+**다운로드:** 저장소 전체(HTML 4개 + `assets/` 사진 10컷)를 받아 폴더째 열면 됩니다
+
 ```
 landing-templates/
 ├─ index.html                  ← 템플릿 목록·미리보기 (이 파일부터 열어 보세요)
@@ -10,6 +13,7 @@ landing-templates/
 ├─ 02-b2b-saas.html            ← B2B·스타트업·IT (플로우덱스)
 ├─ 03-academy-coaching.html    ← 학원·강의·1:1 코칭 (스택업 아카데미)
 ├─ 04-interior-local.html      ← 인테리어·시공·로컬 매장 (아틀리에 모노)
+├─ assets/                    ← 템플릿에 들어간 사진 10컷 (JPG, 가로 1200px)
 ├─ previews/                  ← 템플릿별 전체 페이지 미리보기 이미지 (판매·상담용 JPG)
 └─ README.md
 ```
@@ -40,23 +44,40 @@ landing-templates/
 - 전화: `tel:0212345678` 링크와 표시되는 번호를 함께 바꿔 주세요. (검색·치환 권장)
 - 주소·사업자번호: `<footer>` 안의 정보
 
-### 이미지 넣기
-사진 자리는 CSS 그라디언트와 SVG로 만든 플레이스홀더입니다.
-실제 사진을 넣을 때는 해당 요소의 배경을 교체하면 됩니다.
+### 이미지 교체하기
+히어로·섹션·포트폴리오 사진은 `assets/` 폴더의 JPG를 그대로 씁니다.
+**같은 파일 이름으로 덮어쓰면 HTML은 고치지 않아도 됩니다** (가로 1200px 권장).
 
-```css
-/* 예: 클리닉 전후 사진 */
-.ba__before{ background:url("images/before.jpg") center/cover; }
-.ba__after { background:url("images/after.jpg")  center/cover; }
+| 파일 | 쓰이는 곳 |
+|---|---|
+| `clinic-hero.jpg` | 01 클리닉 히어로 (아치 프레임) |
+| `saas-workspace.jpg` | 02 SaaS 워크스페이스 섹션 |
+| `academy-hero.jpg` | 03 아카데미 스튜디오(강의실) 섹션 |
+| `interior-hero.jpg` | 04 인테리어 히어로 대표 프로젝트 |
+| `interior-living.jpg` | 04 포트폴리오 — 송도 하우스 (주거) |
+| `interior-commercial.jpg` | 04 포트폴리오 — 성수 카페 모노 (상업) |
+| `interior-kitchen.jpg` | 04 포트폴리오 — 마포 아파트 주방 (부분시공) |
+| `interior-bedroom.jpg` | 04 포트폴리오 — 판교 신혼집 (주거) |
+| `interior-office.jpg` | 04 포트폴리오 — 광화문 오피스 라운지 (상업) |
+| `interior-bathroom.jpg` | 04 포트폴리오 — 연남동 화장실 (부분시공) |
+
+마크업은 `<img>` + `object-fit:cover` 구조라, 비율이 다른 사진을 넣어도 프레임에 맞춰 잘립니다.
+
+```html
+<!-- 예: 04 인테리어 히어로 -->
+<img class="feature__img" src="assets/interior-hero.jpg" alt="..." width="1200" height="1500">
 ```
 
 ```html
-<!-- 예: 인테리어 대표 프로젝트 -->
-<div class="feature__frame" style="background:url('images/songdo.jpg') center/cover">
+<!-- 예: 04 포트폴리오 카드 -->
+<img class="proj__img" src="assets/interior-living.jpg" alt="..." width="1200" height="900">
 ```
 
-히어로 이미지는 `<div class="arch">`(01), `.mock`(02), `.cohort`(03), `.feature__frame`(04) 안의
-SVG를 지우고 배경 이미지를 넣으면 가장 깔끔합니다.
+01 클리닉은 아치 프레임 안쪽 `.arch__img`, 02는 `.workspace__shot img`, 03은 `.studio__shot img`입니다.
+사진을 빼고 원래의 CSS 그라디언트 자리로 돌리려면 해당 `<img>`만 지우면 됩니다.
+
+`assets/`의 사진은 AI로 생성한 이미지라 별도 라이선스 없이 상업적으로 사용할 수 있습니다.
+실제 시공 사진·매장 사진으로 바꾸는 편이 전환에는 더 유리합니다.
 
 ## 3. 폼을 실제로 접수되게 만들기
 
@@ -94,7 +115,7 @@ fetch('/api/reservation', {
 
 - **정적 호스팅**: Netlify(폴더 드래그), Vercel, GitHub Pages, Cloudflare Pages
 - **일반 웹호스팅**: FTP로 폴더째 업로드
-- **고객 시안 제출**: 파일을 그대로 보내도 열립니다(외부 이미지 없음, 웹폰트만 CDN).
+- **고객 시안 제출**: `assets/` 폴더를 함께 보내면 사진까지 그대로 열립니다(외부 이미지 서버 불필요, 웹폰트만 CDN).
 
 배포 전 체크리스트
 - [ ] `<title>` / `description` 문구 변경
@@ -102,7 +123,7 @@ fetch('/api/reservation', {
 - [ ] 폼 전송 연결 (또는 폼 제거)
 - [ ] 개인정보 수집·이용 문구를 실제 정책에 맞게 수정
 - [ ] 파비콘 추가 (`<link rel="icon" ...>`)
-- [ ] 이미지 최적화(WebP, 1장당 300KB 이하 권장)
+- [ ] 사진 교체 후 최적화(가로 1200px·1장당 300KB 이하 권장. 현재 `assets/`는 10장 합계 약 1.4MB)
 
 ## 5. 템플릿별 구성
 
@@ -122,11 +143,9 @@ fetch('/api/reservation', {
 - 병원 템플릿은 의료광고 관련 법령(사전심의 등)을, 학원 템플릿은 학원법상 광고 기준을 확인한 뒤 사용하세요.
 - 폰트: [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL), [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) (OFL) — 무료 상업 이용 가능.
 - 아이콘은 모두 인라인 SVG로 직접 그려 별도 라이선스가 없습니다.
+- `assets/` 사진은 AI 생성 이미지입니다(인물·상표 없음). 자유롭게 쓰거나 실제 촬영본으로 교체하세요.
 
----
-문의: 템플릿을 판매·수정할 때 이 README를 함께 전달하면 구매자가 바로 사용할 수 있습니다.
-
-## 5. 어드민 키트 (admin-kit/)
+## 7. 어드민 키트 (admin-kit/)
 
 `admin-kit/` 폴더에는 랜딩페이지 상담 접수를 구글 시트에 모으고 텔레그램 · PC 알림으로 받아보는 관리자 화면이 들어 있습니다.
 
@@ -139,3 +158,6 @@ admin-kit/
 ```
 
 바로 열어보기: `admin-kit/admin.html` (데모 모드) · 설치 안내: `admin-kit/SETUP-GUIDE.md`
+
+---
+문의: 템플릿을 판매·수정할 때 이 README를 함께 전달하면 구매자가 바로 사용할 수 있습니다.

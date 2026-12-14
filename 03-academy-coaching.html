@@ -259,6 +259,34 @@ h3{font-size:1.08rem;font-weight:700;letter-spacing:-.03em;line-height:1.45}
 }
 
 /* ---------- 섹션 헤드 ---------- */
+/* ---------- 스튜디오(강의실) 섹션 ---------- */
+.studio__grid{display:grid;gap:clamp(26px,4vw,52px);grid-template-columns:1fr;align-items:center}
+.studio__copy{max-width:500px}
+.studio__shot{
+  position:relative;margin:0;border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 40px 80px -46px rgba(23,25,34,.5);background:var(--cream-2);
+}
+.studio__shot img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.studio__shot::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(20,22,31,0) 58%,rgba(20,22,31,.45) 100%);
+}
+.studio__cap{
+  position:absolute;left:16px;bottom:14px;z-index:1;display:inline-flex;align-items:center;gap:8px;
+  padding:7px 12px;border-radius:999px;background:rgba(255,248,243,.92);
+  font-size:.7rem;font-weight:600;letter-spacing:.02em;color:var(--text);
+}
+.studio__cap i{width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.studio__facts{display:grid;gap:0;margin:26px 0 28px;border-top:1px solid var(--line)}
+.studio__facts li{
+  display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+  padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:.9rem;color:var(--text-dim);
+}
+.studio__facts b{color:var(--text);font-weight:600;letter-spacing:-.01em;text-align:right}
+@media (min-width:900px){
+  .studio__grid{grid-template-columns:1.05fr 1fr}
+}
+
 .sec-head{max-width:640px;margin-bottom:clamp(32px,4vw,50px)}
 .sec-head .eyebrow{margin-bottom:14px}
 .sec-head h2{margin-bottom:14px}
@@ -658,6 +686,34 @@ h3{font-size:1.08rem;font-weight:700;letter-spacing:-.03em;line-height:1.45}
         <a class="btn btn--primary btn--block" href="#apply">13기 자리 확인하기</a>
         <p class="cohort__foot">카드 결제 · 무이자 3개월 할부 가능</p>
       </aside>
+    </div>
+  </section>
+
+  <!-- ===================== 강의실(스튜디오) ===================== -->
+  <section class="section" aria-labelledby="studio-title">
+    <div class="container studio__grid">
+      <figure class="studio__shot reveal">
+        <img src="assets/academy-hero.jpg"
+             alt="스택업 아카데미 강의실 — 듀얼 모니터와 노트, 따뜻한 조명이 있는 코딩 스튜디오 책상"
+             width="1200" height="800" loading="lazy" decoding="async">
+        <figcaption class="studio__cap"><i></i>스택업 스튜디오 · 서울 강남</figcaption>
+      </figure>
+
+      <div class="studio__copy reveal" data-delay="1">
+        <span class="eyebrow">Studio</span>
+        <h2 id="studio-title" style="margin:14px 0 16px">매주 같은 책상에서,<br>같은 문제를 풉니다</h2>
+        <p class="lead">
+          모니터 두 대와 노트 한 권. 강의를 듣는 시간보다 직접 만드는 시간이 많습니다.
+          막힌 곳은 그 자리에서 같이 열어 보고, 다음 주까지 각자 결과물을 채워 옵니다.
+        </p>
+        <ul class="studio__facts">
+          <li><span>오프라인 정원</span><b>24석 · 선착순</b></li>
+          <li><span>수업 시간</span><b>평일 19:30 – 22:00 (주 3회)</b></li>
+          <li><span>1:1 코드 리뷰</span><b>주 1회 · 48시간 내 피드백</b></li>
+          <li><span>녹화 다시보기</span><b>수강 기간 + 30일</b></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="#apply">강의실 위치·상담 신청</a>
+      </div>
     </div>
   </section>
 

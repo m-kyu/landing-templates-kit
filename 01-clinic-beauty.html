@@ -235,6 +235,16 @@ h3{font-size:clamp(1.08rem,1.5vw,1.28rem);font-weight:600;line-height:1.5;letter
   position:absolute;left:0;right:0;bottom:22px;text-align:center;
   font-size:.7rem;letter-spacing:.34em;color:rgba(78,60,32,.55);text-transform:uppercase;
 }
+/* 히어로 사진: 아치 프레임 안에 실제 클리닉 이미지를 채웁니다 */
+.arch__img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 42%;display:block;
+}
+.arch--photo::before{
+  mix-blend-mode:normal;
+  background:linear-gradient(180deg,rgba(30,24,18,0) 52%,rgba(30,24,18,.46) 100%);
+}
+.arch--photo .arch__caption{color:rgba(255,255,255,.92);text-shadow:0 1px 12px rgba(30,24,18,.45)}
 .float-card{
   position:absolute;left:clamp(-8px,1vw,10px);bottom:clamp(16px,4vw,44px);
   background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
@@ -673,14 +683,11 @@ h3{font-size:clamp(1.08rem,1.5vw,1.28rem);font-weight:600;line-height:1.5;letter
       </div>
 
       <div class="hero__art reveal" data-delay="1">
-        <div class="arch" role="img" aria-label="루체 피부클리닉 브랜드 이미지">
-          <svg class="arch__lines" viewBox="0 0 400 220" aria-hidden="true">
-            <ellipse cx="200" cy="220" rx="170" ry="130"/>
-            <ellipse cx="200" cy="220" rx="140" ry="106"/>
-            <ellipse cx="200" cy="220" rx="110" ry="82"/>
-            <ellipse cx="200" cy="220" rx="80" ry="58"/>
-          </svg>
-          <span class="arch__mark" aria-hidden="true">LUCE</span>
+        <div class="arch arch--photo">
+          <img class="arch__img"
+               src="assets/clinic-hero.jpg"
+               alt="루체 피부클리닉 — 아이보리와 샴페인 톤의 상담 라운지, 아치 너머로 보이는 시술실"
+               width="1200" height="1500" loading="eager" fetchpriority="high" decoding="async">
           <span class="arch__caption">Skin, restored</span>
         </div>
         <div class="float-card">

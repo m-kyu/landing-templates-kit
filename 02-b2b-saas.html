@@ -287,6 +287,31 @@ h3{font-size:1.06rem;font-weight:600;letter-spacing:-.02em;line-height:1.45}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
 /* ---------- 고객사 로고 ---------- */
+/* ---------- 워크스페이스 비주얼 ---------- */
+.workspace__grid{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:1fr;align-items:center}
+.workspace__copy{max-width:520px}
+.workspace__list{display:grid;gap:11px;margin:26px 0 30px;padding:0;list-style:none;font-size:.94rem;color:var(--text-dim)}
+.workspace__list li{display:flex;gap:10px;align-items:flex-start;line-height:1.55}
+.workspace__list svg{width:16px;height:16px;flex:none;margin-top:4px;stroke:var(--green);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.workspace__shot{
+  position:relative;margin:0;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line-strong);background:var(--panel);
+  box-shadow:0 50px 110px -60px rgba(99,102,241,.75),0 0 0 1px rgba(255,255,255,.03) inset;
+}
+.workspace__shot img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.workspace__shot::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(158deg,rgba(6,9,25,0) 46%,rgba(6,9,25,.62) 100%);
+}
+.workspace__cap{
+  position:absolute;left:18px;bottom:16px;z-index:1;display:inline-flex;align-items:center;gap:8px;
+  font-size:.72rem;letter-spacing:.04em;color:var(--text-dim);
+}
+.workspace__cap i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(52,211,153,.9)}
+@media (min-width:900px){
+  .workspace__grid{grid-template-columns:1fr 1.08fr}
+}
+
 .logos{border-block:1px solid var(--line);padding-block:26px;background:rgba(255,255,255,.012)}
 .logos__inner{display:flex;flex-direction:column;gap:16px;align-items:center}
 .logos__label{font-size:.72rem;letter-spacing:.14em;color:var(--text-mute);text-transform:uppercase}
@@ -840,6 +865,33 @@ h3{font-size:1.06rem;font-weight:600;letter-spacing:-.02em;line-height:1.45}
       </div>
     </div>
   </div>
+
+  <!-- ===================== 워크스페이스 비주얼 ===================== -->
+  <section class="section workspace" aria-labelledby="workspace-title">
+    <div class="container workspace__grid">
+      <div class="workspace__copy reveal">
+        <span class="eyebrow"><span class="eyebrow__dot"></span>Built for teams</span>
+        <h2 id="workspace-title" style="margin-top:18px">밤늦게 켜 둔 화면 말고,<br>아침에 열어 보는 결과</h2>
+        <p class="lead" style="margin-top:14px">
+          흐름을 만들고, 돌리고, 고치는 일이 한 화면에서 끝납니다.
+          누가 언제 무엇을 실행했는지 남기 때문에 인수인계도, 감사 대응도 가벼워집니다.
+        </p>
+        <ul class="workspace__list">
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>모든 실행 로그가 한 줄로 남는 워크플로 뷰</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>승인 대기·오류 알림은 쓰는 팀의 슬랙으로</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>권한 관리·감사 로그로 보안 검토까지 한 번에</li>
+        </ul>
+        <a class="btn btn--ghost btn--sm" href="#demo">워크스페이스 데모 보기</a>
+      </div>
+
+      <figure class="workspace__shot reveal" data-delay="1">
+        <img src="assets/saas-workspace.jpg"
+             alt="플로우덱스 워크스페이스 — 어두운 네이비 화면 위에 인디고 빛으로 연결된 자동화 흐름"
+             width="1200" height="800" loading="lazy" decoding="async">
+        <figcaption class="workspace__cap"><i></i>워크스페이스 · 자동화 흐름 뷰</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- ===================== 핵심 기능 ===================== -->
   <section class="section" id="features">
