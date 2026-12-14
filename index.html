@@ -220,6 +220,35 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .card__actions{width:100%;justify-content:flex-start;margin-left:0;margin-top:4px}
   .card__foot{flex-wrap:wrap}
 }
+
+/* ---------- 판매 프론트 · 납품 어드민 진입 ---------- */
+.header__links{display:flex;align-items:center;gap:14px;font-size:.79rem;color:var(--dim)}
+.header__links a{display:inline-flex;align-items:center;gap:5px;padding:4px 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.header__links a:hover{color:var(--text);border-bottom-color:var(--wood)}
+.header__links svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2}
+@media (max-width:1150px){ .header__links{display:none} }
+
+.studio-band{padding-block:0 clamp(34px,5vw,58px)}
+.studio-band__grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:780px){ .studio-band__grid{grid-template-columns:1fr 1fr} }
+.studio-card{
+  position:relative;display:flex;flex-direction:column;gap:8px;padding:clamp(20px,2.6vw,26px);
+  border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  background:linear-gradient(140deg,rgba(217,195,165,.1),rgba(217,195,165,.02));
+  transition:border-color .3s,transform .3s var(--ease);
+}
+.studio-card:hover{border-color:rgba(217,195,165,.42);transform:translateY(-2px)}
+.studio-card--dark{background:linear-gradient(140deg,rgba(244,237,226,.055),rgba(244,237,226,.015))}
+.studio-card__tag{
+  align-self:flex-start;font-size:.6rem;font-weight:800;letter-spacing:.2em;color:#221D17;
+  background:var(--sand);padding:4px 8px;border-radius:4px;
+}
+.studio-card--dark .studio-card__tag{background:var(--wood);color:#FDF8EF}
+.studio-card h3{font-size:1.06rem;font-weight:600;letter-spacing:-.025em;margin-top:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.studio-card p{font-size:.845rem;color:var(--dim);line-height:1.7}
+.studio-card__go{margin-top:8px;display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:600;color:var(--sand)}
+.studio-card__go svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .3s var(--ease)}
+.studio-card:hover .studio-card__go svg{transform:translateX(3px)}
 </style>
 </head>
 <body>
@@ -232,6 +261,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </a>
     <div class="header__meta">
       <span>단일 HTML</span><span>·</span><span>반응형</span><span>·</span><span>바닐라 JS</span><span>·</span><span><b>빌드 도구 불필요</b></span>
+    </div>
+    <div class="header__links">
+      <a href="store.html">판매 프론트 <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="admin/master-admin.html">납품 통합 어드민 <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
     <a class="header__cta" href="#templates">템플릿 보기</a>
   </div>
@@ -260,6 +293,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div><strong>9</strong><span>업종별 템플릿</span></div>
         <div><strong>0</strong><span>필요한 빌드 도구</span></div>
         <div><strong>100%</strong><span>단일 HTML 파일</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio-band">
+    <div class="container">
+      <div class="studio-band__grid">
+        <a class="studio-card" href="store.html">
+          <span class="studio-card__tag">SALES FRONT</span>
+          <h3>판매 프론트 보기</h3>
+          <p>고객에게 보여줄 판매 페이지입니다. 패키지·가격, 템플릿 카탈로그, 도입 절차, FAQ와
+          <b>제작·구매 문의 레이어 팝업</b>이 들어 있습니다.</p>
+          <span class="studio-card__go">store.html 열기 <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="studio-card studio-card--dark" href="admin/master-admin.html">
+          <span class="studio-card__tag">MASTER ADMIN</span>
+          <h3>납품 통합 어드민</h3>
+          <p>납품한 사이트 전체의 운영 상태·만료일을 관리하고, 판매 프론트로 들어온 의뢰를 확인해
+          <b>한 번에 납품 목록으로 전환</b>합니다. 로그인 <code style="font-family:ui-monospace,monospace;font-size:.78rem;color:var(--sand)">admin / 1234</code></p>
+          <span class="studio-card__go">master-admin.html 열기 <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+        </a>
       </div>
     </div>
   </section>
@@ -675,6 +729,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <div class="file"><b>09-wedding-studio.html</b><span>웨딩·스튜디오·스냅 — 견적 문의 랜딩</span><em>아르떼 스튜디오</em></div>
         <div class="file"><b>assets/</b><span>템플릿에 들어간 커스텀 사진 19컷 — JPG, 가로 1200px</span><em>images</em></div>
         <div class="file"><b>previews/</b><span>템플릿별 전체 페이지 미리보기 9장 — 판매·상담용 JPG</span><em>previews</em></div>
+        <div class="file"><b>store.html</b><span>판매 프론트 — 카탈로그·가격·FAQ·제작 문의 팝업</span><em>sales front</em></div>
+        <div class="file"><b>admin/master-admin.html</b><span>납품 통합 어드민 — 납품 사이트·구매 의뢰 관리 (admin / 1234)</span><em>master admin</em></div>
         <div class="file"><b>index.html</b><span>이 페이지 — 템플릿 목록·미리보기</span><em>showcase</em></div>
         <div class="file"><b>README.md</b><span>수정 가이드 · 폼 연결 방법 · 배포 체크리스트</span><em>guide</em></div>
       </div>
@@ -704,7 +760,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <footer class="footer">
   <div class="container footer__inner">
     <span>업종별 랜딩페이지 템플릿 9종 · 2026</span>
-    <span>단일 HTML · 반응형 · 바닐라 JS · 빌드 도구 불필요</span>
+    <span>단일 HTML · 반응형 · 바닐라 JS · 빌드 도구 불필요 · <a href="store.html" style="color:var(--sand)">판매 프론트</a> · <a href="admin/master-admin.html" style="color:var(--sand)">납품 통합 어드민</a></span>
   </div>
 </footer>
 
