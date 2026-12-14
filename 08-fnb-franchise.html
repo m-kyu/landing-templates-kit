@@ -447,6 +447,84 @@ h3{font-size:clamp(1.02rem,1.4vw,1.18rem);font-weight:600;line-height:1.5;letter
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* =========================================================
+   레이어 팝업 상담·예약 폼 (index CTA · 9종 공통)
+   ========================================================= */
+#leadModal{z-index:150}
+#policyModal{z-index:170}
+body.lead-lock{overflow:hidden!important}
+
+.lead-cta{
+  position:relative;display:flex;flex-direction:column;gap:16px;justify-content:center;
+  padding:clamp(26px,3.4vw,42px);border-radius:14px;
+  border:1px solid var(--line);background:linear-gradient(160deg,#FFFCF6 0%,#F5EBD9 100%);color:var(--ink);
+  box-shadow:0 34px 70px -52px rgba(0,0,0,.45);overflow:hidden;
+}
+.lead-cta::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--gold),rgba(0,0,0,0) 72%)}
+.lead-cta__eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0;
+  font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--terra-dp)}
+.lead-cta__eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);flex:none}
+.lead-cta h3{font-size:clamp(1.22rem,2.1vw,1.58rem);line-height:1.32;margin:0}
+.lead-cta__copy{font-size:.9rem;line-height:1.85;color:var(--muted);margin:0}
+.lead-cta__points{display:grid;gap:9px;margin:2px 0;font-size:.86rem;color:var(--ink)}
+.lead-cta__points li{display:flex;gap:9px;align-items:flex-start;line-height:1.55}
+.lead-cta__points svg{width:15px;height:15px;flex:none;margin-top:3px;stroke:var(--gold);fill:none;stroke-width:2.4}
+.lead-cta__actions{display:grid;gap:10px;margin-top:4px}
+.lead-cta__actions .btn{width:100%}
+.lead-cta__note{font-size:.75rem;color:var(--muted);text-align:center;line-height:1.6}
+.lead-calc{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.lead-calc__field{display:grid;gap:5px;font-size:.72rem;font-weight:600;letter-spacing:.03em;color:var(--muted)}
+.lead-calc__field select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-size:.85rem}
+.lead-calc__field select:focus{outline:none;border-color:var(--gold)}
+
+#leadModal{position:fixed;inset:0;display:none;z-index:150;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#leadModal.is-open{display:flex}
+#leadModal .modal__backdrop{position:fixed;inset:0;background:rgba(16,14,12,.56);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#leadModal .modal__panel{position:relative;z-index:1}
+#leadModal .modal__close{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border:0;
+  border-radius:50%;display:grid;place-items:center;background:transparent;color:inherit;opacity:.55;cursor:pointer;
+  transition:opacity .2s,background .2s}
+#leadModal .modal__close:hover{opacity:1;background:rgba(0,0,0,.07)}
+@keyframes leadModalIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.modal.lead-modal{padding:0;overflow-y:auto}
+.modal.lead-modal.is-open{display:flex;align-items:flex-start;justify-content:center;padding:clamp(10px,3vw,30px)}
+.lead-modal__panel{
+  position:relative;width:min(100%,620px);margin:0 auto;background:var(--white);color:var(--ink);
+  border-radius:calc(14px + 4px);padding:clamp(20px,3.4vw,34px);
+  box-shadow:0 50px 110px -50px rgba(0,0,0,.62);animation:leadModalIn .32s var(--ease);
+  max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
+}
+.lead-modal__panel::-webkit-scrollbar{width:8px}
+.lead-modal__panel::-webkit-scrollbar-thumb{background:rgba(0,0,0,.16);border-radius:8px}
+.lead-modal__head{padding-right:46px;margin-bottom:18px}
+.lead-modal__eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--terra-dp)}
+.lead-modal__head h3{font-size:clamp(1.14rem,2vw,1.42rem);line-height:1.35;margin:8px 0 6px}
+.lead-modal__head p{font-size:.83rem;line-height:1.72;color:var(--muted);margin:0}
+.lead-ctx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;margin:0 0 16px;
+  border:1px dashed var(--line);border-radius:10px;background:rgba(0,0,0,.025)}
+.lead-ctx[hidden]{display:none}
+.lead-ctx__label{font-size:.7rem;font-weight:700;letter-spacing:.04em;color:var(--terra-dp);margin-right:2px}
+.lead-ctx__chip{font-size:.75rem;padding:4px 9px;border-radius:999px;color:var(--terra-dp);
+  background:color-mix(in srgb,var(--gold) 14%,transparent);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lead-form-wrap.is-done form{display:none}
+.lead-form-wrap .form-success{display:none}
+.lead-form-wrap.is-done .form-success{display:flex;flex-direction:column;align-items:center}
+.lead-receipt{margin:0 0 16px;padding:12px 14px;border-radius:10px;font-size:.85rem;font-weight:600;
+  color:var(--terra-dp);background:color-mix(in srgb,var(--gold) 13%,transparent);letter-spacing:.01em}
+.lead-receipt b{font-weight:800;letter-spacing:.04em}
+.lead-success-close{display:block;margin:10px auto 0;font-size:.82rem;color:var(--muted);text-decoration:underline}
+.lead-form-wrap .form-success{padding-bottom:4px}
+@media (max-width:640px){
+  .lead-modal__panel{border-radius:calc(14px + 2px)}
+  .lead-calc{grid-template-columns:1fr}
+  .lead-cta__points{font-size:.83rem}
+}
+
 </style>
 </head>
 <body>
@@ -909,12 +987,137 @@ h3{font-size:clamp(1.02rem,1.4vw,1.18rem);font-weight:600;line-height:1.5;letter
         </div>
       </div>
 
-      <div class="form-card reveal" data-delay="1" id="formCard">
-        <div class="form-card__head">
-          <h3>가맹 상담 신청</h3>
-          <p>아래 정보는 상담 안내 목적으로만 사용됩니다.</p>
+      <div class="lead-cta reveal" data-delay="1">
+        <p class="lead-cta__eyebrow">Franchise Inquiry</p>
+        <h3>가맹 상담 신청</h3>
+        <p class="lead-cta__copy">희망 지역과 예산만 알려 주시면, 상권에 맞는 조건으로 상담을 준비합니다. 상담은 무료이고, 계약하지 않으셔도 됩니다.</p>
+        <ul class="lead-cta__points"><li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>가맹비 500만원 · 교육비 300만원</li><li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>로열티 매출의 3% (월 최소 30만원)</li><li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>평균 오픈까지 12주</li></ul>
+        <div class="lead-cta__actions">
+          <button class="btn btn--primary btn--block" type="button" data-lead-open>
+            가맹 상담 신청하기
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </button>
+          <span class="lead-cta__note">평일 10:00 – 18:00 · 주말 상담 예약 가능</span>
         </div>
+      </div>
+    </div>
+  </section>
+</main>
 
+<!-- ===================== 푸터 ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="#top">
+          <span class="logo__mark" aria-hidden="true">O</span>
+          <span class="logo__text">
+            <span class="logo__ko">온기 로스터스 &amp; 키친</span>
+            <span class="logo__en">ONGI ROASTERS</span>
+          </span>
+        </a>
+        <p class="footer__desc">
+          매일 직접 볶은 커피와 키친 브런치. 성수에서 시작해 12곳의 매장을 운영하며
+          같은 방식으로 가맹점을 돕습니다.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Brand</h4>
+        <ul>
+          <li><a href="#story">브랜드 이야기</a></li>
+          <li><a href="#menu">시그니처 메뉴</a></li>
+          <li><a href="#store">매장 안내</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Franchise</h4>
+        <ul>
+          <li><a href="#support">창업 지원</a></li>
+          <li><a href="#calc">창업비 계산기</a></li>
+          <li><a href="#process">가맹 절차</a></li>
+          <li><a href="#inquiry">가맹 상담 신청</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:0212345678">02-1234-5678</a></li>
+          <li>서울 성동구 연무장길 00, 1층</li>
+          <li>평일 10:00 – 18:00</li>
+          <li>카카오톡 @ongi.coffee</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>
+        온기 로스터스 &amp; 키친 · 대표 문온기 · 사업자등록번호 000-00-00000 · 가맹사업 등록 제00000000호<br>
+        서울특별시 성동구 연무장길 00, 1층 · 대표전화 02-1234-5678
+      </p>
+      <div class="footer__links">
+        <a href="admin/08-fnb-franchise-admin.html">관리자 페이지 (Admin)</a>
+        <a href="#faq">가맹 문의</a>
+        <a href="#" data-modal-open="#policyModal">개인정보처리방침</a>
+        <span>© <span id="year">2026</span> ONGI</span>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:13px;opacity:.75">
+      ※ 본 페이지는 판매용 랜딩페이지 템플릿의 예시이며, 실제 브랜드가 아닙니다.
+      가맹 관련 표시·광고는 가맹사업거래의 공정화에 관한 법률에 따라 정보공개서와 함께 검토해 주세요.
+    </p>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 CTA -->
+<div class="mobile-cta">
+  <a class="btn btn--ghost" href="tel:0212345678">전화</a>
+  <a class="btn btn--primary" href="#inquiry">가맹 상담</a>
+</div>
+
+<!-- ===================== 개인정보 처리방침 모달 ===================== -->
+<div class="modal" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__panel" role="document">
+    <button class="modal__close" data-modal-close aria-label="닫기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h3 id="policyTitle">개인정보 수집·이용 동의</h3>
+    <div class="modal__body">
+      <h4>1. 수집하는 개인정보 항목</h4>
+      <p>이름, 휴대전화번호, 희망 매장 형태, 희망 지역, 예상 평수, 오픈 희망 시기, 문의 내용</p>
+      <h4>2. 수집·이용 목적</h4>
+      <p>가맹 상담 접수, 상담 일정 안내, 창업 조건 안내</p>
+      <h4>3. 보유 및 이용 기간</h4>
+      <p>상담 종료 후 1년. 가맹 계약 체결 시 관련 법령이 정한 기간까지 보관합니다.</p>
+      <h4>4. 동의를 거부할 권리</h4>
+      <p>동의를 거부하실 수 있으나, 이 경우 상담 접수가 제한됩니다.</p>
+      <ul>
+        <li>개인정보 보호책임자: 문온기 (02-1234-5678)</li>
+        <li>수집한 정보는 위 목적 외로 이용하거나 제3자에게 제공하지 않습니다.</li>
+      </ul>
+      <p class="tiny">※ 본 내용은 템플릿 예시이며, 실제 운영 시 개인정보보호법 기준에 맞게 검토해 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 레이어 팝업 · 상담/예약 폼 ===================== -->
+<div class="modal lead-modal" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle" aria-hidden="true">
+  <div class="modal__backdrop" data-lead-close></div>
+  <div class="modal__panel lead-modal__panel" role="document">
+    <button class="modal__close" type="button" data-lead-close aria-label="닫기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="lead-modal__head">
+      <span class="lead-modal__eyebrow">Franchise Inquiry</span>
+      <h3 id="leadModalTitle">가맹 상담 신청</h3>
+      <p>희망 지역과 예산만 알려 주시면, 상권에 맞는 조건으로 상담을 준비합니다. 상담은 무료이고, 계약하지 않으셔도 됩니다.</p>
+    </div>
+    <div class="lead-ctx" id="leadCtx" hidden></div>
+    <div class="lead-form-wrap" id="formCard">
         <form id="inquiryForm" novalidate>
           <div class="field-row">
             <div class="field">
@@ -995,106 +1198,7 @@ h3{font-size:clamp(1.02rem,1.4vw,1.18rem);font-weight:600;line-height:1.5;letter
           <p>담당자가 1영업일 이내에 연락드립니다.<br>급하신 경우 02-1234-5678로 전화 주세요.</p>
           <button class="btn btn--ghost" type="button" id="resetForm">다시 신청하기</button>
         </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- ===================== 푸터 ===================== -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="logo" href="#top">
-          <span class="logo__mark" aria-hidden="true">O</span>
-          <span class="logo__text">
-            <span class="logo__ko">온기 로스터스 &amp; 키친</span>
-            <span class="logo__en">ONGI ROASTERS</span>
-          </span>
-        </a>
-        <p class="footer__desc">
-          매일 직접 볶은 커피와 키친 브런치. 성수에서 시작해 12곳의 매장을 운영하며
-          같은 방식으로 가맹점을 돕습니다.
-        </p>
-      </div>
-
-      <div class="footer__col">
-        <h4>Brand</h4>
-        <ul>
-          <li><a href="#story">브랜드 이야기</a></li>
-          <li><a href="#menu">시그니처 메뉴</a></li>
-          <li><a href="#store">매장 안내</a></li>
-          <li><a href="#faq">자주 묻는 질문</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Franchise</h4>
-        <ul>
-          <li><a href="#support">창업 지원</a></li>
-          <li><a href="#calc">창업비 계산기</a></li>
-          <li><a href="#process">가맹 절차</a></li>
-          <li><a href="#inquiry">가맹 상담 신청</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:0212345678">02-1234-5678</a></li>
-          <li>서울 성동구 연무장길 00, 1층</li>
-          <li>평일 10:00 – 18:00</li>
-          <li>카카오톡 @ongi.coffee</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer__bottom">
-      <p>
-        온기 로스터스 &amp; 키친 · 대표 문온기 · 사업자등록번호 000-00-00000 · 가맹사업 등록 제00000000호<br>
-        서울특별시 성동구 연무장길 00, 1층 · 대표전화 02-1234-5678
-      </p>
-      <div class="footer__links">
-        <a href="#faq">가맹 문의</a>
-        <a href="#" data-modal-open="#policyModal">개인정보처리방침</a>
-        <span>© <span id="year">2026</span> ONGI</span>
-      </div>
-    </div>
-    <p class="tiny" style="margin-top:13px;opacity:.75">
-      ※ 본 페이지는 판매용 랜딩페이지 템플릿의 예시이며, 실제 브랜드가 아닙니다.
-      가맹 관련 표시·광고는 가맹사업거래의 공정화에 관한 법률에 따라 정보공개서와 함께 검토해 주세요.
-    </p>
-  </div>
-</footer>
-
-<!-- 모바일 하단 고정 CTA -->
-<div class="mobile-cta">
-  <a class="btn btn--ghost" href="tel:0212345678">전화</a>
-  <a class="btn btn--primary" href="#inquiry">가맹 상담</a>
-</div>
-
-<!-- ===================== 개인정보 처리방침 모달 ===================== -->
-<div class="modal" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
-  <div class="modal__backdrop" data-modal-close></div>
-  <div class="modal__panel" role="document">
-    <button class="modal__close" data-modal-close aria-label="닫기">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <h3 id="policyTitle">개인정보 수집·이용 동의</h3>
-    <div class="modal__body">
-      <h4>1. 수집하는 개인정보 항목</h4>
-      <p>이름, 휴대전화번호, 희망 매장 형태, 희망 지역, 예상 평수, 오픈 희망 시기, 문의 내용</p>
-      <h4>2. 수집·이용 목적</h4>
-      <p>가맹 상담 접수, 상담 일정 안내, 창업 조건 안내</p>
-      <h4>3. 보유 및 이용 기간</h4>
-      <p>상담 종료 후 1년. 가맹 계약 체결 시 관련 법령이 정한 기간까지 보관합니다.</p>
-      <h4>4. 동의를 거부할 권리</h4>
-      <p>동의를 거부하실 수 있으나, 이 경우 상담 접수가 제한됩니다.</p>
-      <ul>
-        <li>개인정보 보호책임자: 문온기 (02-1234-5678)</li>
-        <li>수집한 정보는 위 목적 외로 이용하거나 제3자에게 제공하지 않습니다.</li>
-      </ul>
-      <p class="tiny">※ 본 내용은 템플릿 예시이며, 실제 운영 시 개인정보보호법 기준에 맞게 검토해 주세요.</p>
+      
     </div>
   </div>
 </div>
@@ -1392,5 +1496,449 @@ h3{font-size:clamp(1.02rem,1.4vw,1.18rem);font-weight:600;line-height:1.5;letter
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
+<script>
+window.PICKLE_LEAD = {
+  key: 'pickle_leads_08',
+  section: '#inquiry',
+  formId: 'inquiryForm',
+  brand: '온기 로스터스 & 키친',
+  template: '08-fnb-franchise.html',
+  required: ['name', 'phone'],
+  ctxField: 'wantType',
+  collect: function () {
+    var f = {};
+    var p = document.getElementById('pyeong');
+    var type = document.querySelector('.calc__seg input[name="storeType"]:checked');
+    var region = document.getElementById('region');
+    var cost = document.getElementById('costValue');
+    var ctx = [];
+    if (type) {
+      var lab = type.parentNode.querySelector('span');
+      if (lab) f.wantType = lab.textContent.trim();
+    }
+    if (p) {
+      var n = Number(p.value);
+      f.wantPyeong = n <= 20 ? '10 – 20평' : n <= 30 ? '20 – 30평' : n <= 40 ? '30 – 40평' : '40평 이상';
+      ctx.push(p.value + '평');
+    }
+    if (cost) ctx.unshift('예상 창업비 ' + cost.textContent.replace(/\s+/g, ' ').trim());
+    if (region) ctx.push(region.options[region.selectedIndex].text);
+    return { fields: f, ctx: ctx };
+  }
+};
+</script>
+
+<script>
+/* =========================================================
+   레이어 팝업 상담·예약 폼 엔진
+   · 모든 CTA 버튼 → 레이어 팝업 (ESC · 배경 · X 닫기, 포커스 트랩, 스크롤 잠금)
+   · 제출 → localStorage(CFG.key) 저장 + (설정 시) Apps Script 전송
+   · 접수번호(REQ-...) 발급 · 완료 화면 · 토스트
+   ========================================================= */
+(function () {
+  'use strict';
+  var CFG = window.PICKLE_LEAD;
+  if (!CFG) return;
+
+  var modal = document.getElementById('leadModal');
+  var form = document.getElementById(CFG.formId);
+  var formWrap = document.getElementById('formCard');
+  if (!modal || !form || !formWrap) return;
+
+  var panel = modal.querySelector('.lead-modal__panel');
+  var ctxBox = document.getElementById('leadCtx');
+  var toastWrap = document.getElementById('toastWrap');
+  var lastFocus = null;
+  var saving = false;
+  var currentContext = [];
+
+  /* ---------- 유틸 ---------- */
+  function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function nowISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' +
+      pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  function receiptNo() {
+    var d = new Date();
+    var base = String(d.getFullYear()) + pad(d.getMonth() + 1) + pad(d.getDate());
+    return 'REQ-' + base + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  }
+  function toast(msg) {
+    if (!toastWrap) return;
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = '<svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span></span>';
+    el.querySelector('span').textContent = msg;
+    toastWrap.appendChild(el);
+    setTimeout(function () {
+      el.classList.add('is-out');
+      setTimeout(function () { el.remove(); }, 320);
+    }, 3600);
+  }
+  function fieldEl(name) { return form.querySelector('[name="' + name + '"]'); }
+
+  /* ---------- 선택값(프리셋) ---------- */
+  function matchOption(el, val) {
+    var v = norm(val);
+    var squash = v.replace(/\s/g, '');
+    for (var i = 0; i < el.options.length; i++) {
+      var opt = el.options[i];
+      var t = norm(opt.textContent);
+      var ts = t.replace(/\s/g, '');
+      if (opt.value === val || t === v || ts === squash ||
+          (squash.length >= 2 && ts.indexOf(squash) >= 0) ||
+          (squash.length >= 4 && ts.indexOf(squash.slice(0, 4)) >= 0)) {
+        return opt;
+      }
+    }
+    return null;
+  }
+
+  function applyPreset(preset) {
+    var leftover = [];
+    var fields = preset.fields || {};
+    Object.keys(fields).forEach(function (key) {
+      var val = fields[key];
+      if (val === undefined || val === null || val === '') return;
+      var el = fieldEl(key);
+      if (!el) { leftover.push(String(val)); return; }
+      if (el.tagName === 'SELECT') {
+        var opt = matchOption(el, val);
+        if (opt) {
+          el.value = opt.value;
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        } else { leftover.push(String(val)); }
+      } else if (el.type === 'radio') {
+        var r = form.querySelector('[name="' + key + '"][value="' + val + '"]');
+        if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+        else { leftover.push(String(val)); }
+      } else {
+        el.value = val;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+
+    var ctx = (preset.ctx || []).slice();
+    leftover.forEach(function (v) { if (ctx.indexOf(v) < 0) ctx.push(v); });
+    var seen = {};
+    currentContext = ctx.filter(function (v) {
+      var t = norm(v);
+      if (!t || seen[t]) return false;
+      seen[t] = true;
+      return true;
+    });
+    renderContext();
+  }
+
+  function renderContext() {
+    if (!ctxBox) return;
+    ctxBox.innerHTML = '';
+    if (!currentContext.length) { ctxBox.hidden = true; return; }
+    ctxBox.hidden = false;
+    var label = document.createElement('span');
+    label.className = 'lead-ctx__label';
+    label.textContent = '선택하신 내용';
+    ctxBox.appendChild(label);
+    currentContext.forEach(function (t) {
+      var chip = document.createElement('span');
+      chip.className = 'lead-ctx__chip';
+      chip.textContent = t;
+      ctxBox.appendChild(chip);
+    });
+  }
+
+  function gather(trigger) {
+    var fields = {};
+    var ctx = [];
+    if (typeof CFG.collect === 'function') {
+      var extra = CFG.collect(trigger) || {};
+      if (extra.fields) Object.keys(extra.fields).forEach(function (k) { fields[k] = extra.fields[k]; });
+      if (extra.ctx) ctx = ctx.concat(extra.ctx);
+    }
+    if (trigger) {
+      var raw = trigger.getAttribute('data-lead');
+      if (raw) {
+        try {
+          var o = JSON.parse(raw);
+          if (o && o.fields) Object.keys(o.fields).forEach(function (k) { fields[k] = o.fields[k]; });
+          if (o && o.ctx) ctx = ctx.concat(o.ctx);
+        } catch (err) {}
+      }
+      ['room', 'package', 'treatment', 'program', 'track', 'field'].forEach(function (attr) {
+        if (trigger.hasAttribute('data-' + attr)) fields[attr] = trigger.getAttribute('data-' + attr);
+      });
+      if (CFG.ctxField) {
+        var card = trigger.closest('article, li, .pkg, .plan, .room, .tcard, .track');
+        var head = card ? card.querySelector('h3, h2') : null;
+        var text = head ? norm(head.textContent) : '';
+        if (text && text.length <= 46) fields[CFG.ctxField] = text;
+      }
+    }
+    return { fields: fields, ctx: ctx };
+  }
+
+  /* ---------- 열기 / 닫기 ---------- */
+  function openLead(trigger) {
+    lastFocus = document.activeElement;
+    if (!formWrap.classList.contains('is-done')) applyPreset(gather(trigger));
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lead-lock');
+    if (panel) panel.scrollTop = 0;
+    setTimeout(function () {
+      if (!formWrap.classList.contains('is-done')) {
+        var first = form.querySelector('input:not([type="hidden"]):not([type="checkbox"]), select, textarea');
+        if (first) { first.focus({ preventScroll: true }); return; }
+      }
+      var closeBtn = modal.querySelector('[data-lead-close]');
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }, 80);
+  }
+  function closeLead() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lead-lock');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('a, button') : null;
+    if (!t) return;
+    if (t.closest('#leadModal')) return;
+    var hit = t.hasAttribute('data-lead-open');
+    if (!hit) {
+      var href = t.getAttribute('href');
+      if (href && CFG.section && href === CFG.section) hit = true;
+    }
+    if (!hit) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openLead(t);
+  }, true);
+
+  modal.addEventListener('click', function (e) {
+    var closer = e.target.closest ? e.target.closest('[data-lead-close]') : null;
+    if (closer) closeLead();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      var policy = document.querySelector('.modal.is-open:not(#leadModal)');
+      if (policy) return;
+      closeLead();
+      return;
+    }
+    if (e.key === 'Tab') {
+      var f = panel.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0];
+      var last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- 검증 ---------- */
+  function setError(el, bad) {
+    if (!el) return;
+    var f = el.closest('.field');
+    if (f) f.classList.toggle('is-invalid', bad);
+    el.setAttribute('aria-invalid', String(bad));
+  }
+  function validate() {
+    var ok = true;
+    (CFG.required || []).forEach(function (name) {
+      var el = fieldEl(name);
+      if (!el) return;
+      var v = norm(el.value);
+      var good = true;
+      if (name === 'phone') good = /^01[016789]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, ''));
+      else if (name === 'email') good = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v);
+      else if (name === 'name') good = v.length >= 2;
+      else good = v.length > 0;
+      setError(el, !good);
+      if (!good) {
+        if (ok) el.focus({ preventScroll: false });
+        ok = false;
+      }
+    });
+    var ci = fieldEl('checkin');
+    var co = fieldEl('checkout');
+    if (ci && co && (CFG.required || []).indexOf('checkin') >= 0) {
+      var badRange = !(ci.value && co.value && ci.value < co.value);
+      setError(ci, badRange);
+      setError(co, badRange);
+      if (badRange) {
+        if (ok) ci.focus();
+        ok = false;
+      }
+    }
+    var agree = form.querySelector('[name="agree"]');
+    if (agree && !agree.checked) {
+      var agreeError = document.getElementById('agreeError');
+      if (agreeError) agreeError.style.display = 'block';
+      toast('개인정보 수집·이용에 동의해 주세요.');
+      ok = false;
+    }
+    return ok;
+  }
+
+  /* ---------- 저장 ---------- */
+  function collectFields() {
+    var out = {};
+    form.querySelectorAll('.field').forEach(function (f) {
+      var input = f.querySelector('input, select, textarea');
+      if (!input || input.type === 'checkbox' || input.type === 'radio') return;
+      if (!input.name) return;
+      if (!norm(input.value) && input.tagName !== 'SELECT') return;
+      var lab = f.querySelector('label, .field__label');
+      var text = lab ? norm(lab.textContent).replace(/\s*\*\s*$/, '').replace(/\s*\(선택\)\s*$/, '').trim() : '';
+      var val = input.tagName === 'SELECT' && input.selectedIndex >= 0
+        ? norm(input.options[input.selectedIndex].textContent)
+        : norm(input.value);
+      out[text || input.name] = val;
+    });
+    form.querySelectorAll('input[type="radio"]:checked').forEach(function (r) {
+      var f = r.closest('.field');
+      var lab = f ? f.querySelector('.field__label, label') : null;
+      out[norm(lab ? lab.textContent : r.name)] = norm(r.value);
+    });
+    return out;
+  }
+
+  function buildLead() {
+    var raw = {};
+    form.querySelectorAll('input, select, textarea').forEach(function (el) {
+      if (!el.name || el.type === 'checkbox') return;
+      if (el.type === 'radio') { if (el.checked) raw[el.name] = el.value; return; }
+      raw[el.name] = el.tagName === 'SELECT' && el.selectedIndex >= 0
+        ? norm(el.options[el.selectedIndex].textContent)
+        : norm(el.value);
+    });
+    return {
+      id: 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      receipt: receiptNo(),
+      createdAt: nowISO(),
+      name: norm(raw.name || ''),
+      phone: norm(raw.phone || ''),
+      email: norm(raw.email || ''),
+      company: norm(raw.company || ''),
+      status: '신규접수',
+      memo: '',
+      template: CFG.template,
+      brand: CFG.brand,
+      source: '레이어 팝업',
+      fields: collectFields(),
+      context: currentContext.slice(),
+      raw: raw
+    };
+  }
+
+  function saveLead(lead) {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(CFG.key) || '[]'); } catch (err) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    list.unshift(lead);
+    if (list.length > 300) list = list.slice(0, 300);
+    try { localStorage.setItem(CFG.key, JSON.stringify(list)); } catch (err) {}
+  }
+
+  function sendToEndpoint(lead) {
+    var url = '';
+    try { url = localStorage.getItem('pickle_apps_script_url') || ''; } catch (err) {}
+    if (!url) return;
+    var payload = {
+      template: lead.template, brand: lead.brand, receipt: lead.receipt, createdAt: lead.createdAt,
+      name: lead.name, phone: lead.phone, email: lead.email, company: lead.company,
+      fields: lead.fields, memo: lead.memo, context: lead.context
+    };
+    try {
+      fetch(url, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    } catch (err) {}
+  }
+
+  function showSuccess(lead) {
+    formWrap.classList.add('is-done');
+    var succ = formWrap.querySelector('.form-success');
+    if (succ) {
+      var note = succ.querySelector('.lead-receipt');
+      if (!note) {
+        note = document.createElement('p');
+        note.className = 'lead-receipt';
+        succ.insertBefore(note, succ.querySelector('button'));
+      }
+      note.innerHTML = '접수번호 <b>' + lead.receipt + '</b>';
+      if (!succ.querySelector('.lead-success-close')) {
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'lead-success-close';
+        closeBtn.textContent = '창 닫기';
+        closeBtn.addEventListener('click', closeLead);
+        succ.appendChild(closeBtn);
+      }
+    }
+    if (panel) panel.scrollTop = 0;
+    toast('접수가 완료되었습니다 · ' + lead.receipt);
+  }
+
+  document.addEventListener('submit', function (e) {
+    if (e.target !== form) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (saving) return;
+    if (!validate()) return;
+    saving = true;
+    var lead = buildLead();
+    saveLead(lead);
+    sendToEndpoint(lead);
+    var btn = form.querySelector('[type="submit"]');
+    var label = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.textContent = '접수 중…'; }
+    setTimeout(function () {
+      saving = false;
+      if (btn) { btn.disabled = false; btn.innerHTML = label; }
+      showSuccess(lead);
+    }, 520);
+  }, true);
+
+  /* ---------- 입력 편의 ---------- */
+  form.querySelectorAll('input[type="tel"]').forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      var d = inp.value.replace(/\D/g, '').slice(0, 11);
+      var out = d;
+      if (d.length > 3 && d.length < 8) out = d.slice(0, 3) + '-' + d.slice(3);
+      else if (d.length >= 8) {
+        var mid = d.length === 10 ? 3 : 4;
+        out = d.slice(0, 3) + '-' + d.slice(3, 3 + mid) + '-' + d.slice(3 + mid);
+      }
+      inp.value = out;
+    });
+  });
+  form.querySelectorAll('input, select, textarea').forEach(function (el) {
+    function clear() {
+      var f = el.closest('.field');
+      if (f) f.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+      if (el.name === 'agree') {
+        var ae = document.getElementById('agreeError');
+        if (ae) ae.style.display = 'none';
+      }
+    }
+    el.addEventListener('input', clear);
+    el.addEventListener('change', clear);
+  });
+
+  window.PickleLeadPopup = { open: openLead, close: closeLead };
+})();
+</script>
+
 </body>
 </html>

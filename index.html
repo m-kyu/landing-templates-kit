@@ -194,6 +194,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- 어드민 링크 · 안내 ---------- */
+.card__actions{display:flex;align-items:center;gap:12px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.card__link--admin{color:var(--mute);font-weight:600}
+.card__link--admin:hover{color:var(--sand)}
+.card__link--admin svg{transition:transform .3s var(--ease)}
+.card__link--admin:hover svg{transform:translate(2px,-2px)}
+.admin-note{
+  display:flex;align-items:flex-start;gap:13px;padding:15px 17px;margin-bottom:clamp(18px,2.4vw,24px);
+  border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,rgba(217,195,165,.09),rgba(217,195,165,.02));
+}
+.admin-note__badge{
+  flex:none;font-size:.62rem;font-weight:800;letter-spacing:.2em;color:#221D17;
+  background:var(--sand);padding:5px 9px;border-radius:5px;margin-top:2px;
+}
+.admin-note p{font-size:.83rem;color:var(--dim);line-height:1.75;margin:0}
+.admin-note b{color:var(--text);font-weight:600}
+.admin-note code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:var(--sand);
+  background:rgba(217,195,165,.12);padding:2px 6px;border-radius:4px;letter-spacing:.02em;
+}
+@media (max-width:560px){
+  .admin-note{flex-direction:column;gap:9px}
+  .card__actions{width:100%;justify-content:flex-start;margin-left:0;margin-top:4px}
+  .card__foot{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -218,7 +244,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <h1>업종별 랜딩페이지<br>템플릿 <em>9종</em></h1>
       <p>
         병원·B2B SaaS·학원·인테리어·법률·필라테스·펜션·프랜차이즈·웨딩.
-        실제 영업에 바로 쓸 수 있도록 상담 폼, FAQ, 요금제, 예약 계산기까지 넣은 반응형 랜딩페이지입니다.
+        실제 영업에 바로 쓸 수 있도록 레이어 팝업 상담 폼, FAQ, 요금제, 예약 계산기, 업종별 어드민 대시보드까지 넣은 반응형 랜딩페이지입니다.
         파일 하나만 열면 바로 고치고 배포할 수 있습니다.
       </p>
       <div class="hero__tags">
@@ -228,6 +254,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <span>폼 검증 + 토스트</span>
         <span>아코디언 · 필터 · 계산기</span>
         <span>CSS 변수로 색 변경</span>
+        <span>전용 어드민 9종</span>
       </div>
       <div class="hero__stats">
         <div><strong>9</strong><span>업종별 템플릿</span></div>
@@ -246,6 +273,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <button class="fchip" data-filter="recruit" aria-pressed="false">모집·신청<em>1</em></button>
         <button class="fchip" data-filter="portfolio" aria-pressed="false">포트폴리오<em>1</em></button>
         <span class="grid-count" id="gridCount">9개 템플릿을 보고 있습니다.</span>
+      </div>
+
+      <div class="admin-note" role="note">
+        <span class="admin-note__badge">ADMIN</span>
+        <p><b>9종 전용 어드민 대시보드가 함께 들어 있습니다.</b>
+        각 카드의 <b>어드민 보기</b>를 누르면 그 업종의 상담·예약 접수 관리 화면이 열립니다.
+        로그인은 <code>ID: admin</code> <code>PW: 1234</code> 이며, 랜딩페이지 레이어 팝업으로 접수한 상담이 바로 목록에 쌓입니다.</p>
       </div>
 
       <div class="grid">
@@ -276,9 +310,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <div class="card__palette">
                 <i style="background:#FAF6EF"></i><i style="background:#C0A16B"></i><i style="background:#221F1B"></i>
               </div>
-              <a class="card__link" href="01-clinic-beauty.html">템플릿 열기
-                <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-              </a>
+              <div class="card__actions">
+                <a class="card__link" href="01-clinic-beauty.html">템플릿 보기
+                  <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+                </a>
+                <a class="card__link card__link--admin" href="admin/01-clinic-beauty-admin.html">어드민 보기
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -309,9 +348,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <div class="card__palette">
                 <i style="background:#0B1026"></i><i style="background:#6366F1"></i><i style="background:#22D3EE"></i>
               </div>
-              <a class="card__link" href="02-b2b-saas.html">템플릿 열기
-                <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-              </a>
+              <div class="card__actions">
+                <a class="card__link" href="02-b2b-saas.html">템플릿 보기
+                  <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+                </a>
+                <a class="card__link card__link--admin" href="admin/02-b2b-saas-admin.html">어드민 보기
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -342,9 +386,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <div class="card__palette">
                 <i style="background:#FFF8F3"></i><i style="background:#FF6B4A"></i><i style="background:#14161F"></i>
               </div>
-              <a class="card__link" href="03-academy-coaching.html">템플릿 열기
-                <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-              </a>
+              <div class="card__actions">
+                <a class="card__link" href="03-academy-coaching.html">템플릿 보기
+                  <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+                </a>
+                <a class="card__link card__link--admin" href="admin/03-academy-coaching-admin.html">어드민 보기
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -375,9 +424,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <div class="card__palette">
                 <i style="background:#EDE9E3"></i><i style="background:#A9744F"></i><i style="background:#26241F"></i>
               </div>
-              <a class="card__link" href="04-interior-local.html">템플릿 열기
-                <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-              </a>
+              <div class="card__actions">
+                <a class="card__link" href="04-interior-local.html">템플릿 보기
+                  <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+                </a>
+                <a class="card__link card__link--admin" href="admin/04-interior-local-admin.html">어드민 보기
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -408,9 +462,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <div class="card__palette">
                 <i style="background:#FBF9F4"></i><i style="background:#0F2E25"></i><i style="background:#B08A4F"></i>
               </div>
-              <a class="card__link" href="05-law-tax.html">템플릿 열기
-                <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-              </a>
+              <div class="card__actions">
+                <a class="card__link" href="05-law-tax.html">템플릿 보기
+                  <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+                </a>
+                <a class="card__link card__link--admin" href="admin/05-law-tax-admin.html">어드민 보기
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -441,9 +500,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <div class="card__palette">
                 <i style="background:#F4EEE2"></i><i style="background:#6E7C5B"></i><i style="background:#22241E"></i>
               </div>
-              <a class="card__link" href="06-fitness-pilates.html">템플릿 열기
-                <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-              </a>
+              <div class="card__actions">
+                <a class="card__link" href="06-fitness-pilates.html">템플릿 보기
+                  <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+                </a>
+                <a class="card__link card__link--admin" href="admin/06-fitness-pilates-admin.html">어드민 보기
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -474,9 +538,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <div class="card__palette">
                 <i style="background:#F0EAE0"></i><i style="background:#2B3336"></i><i style="background:#A87C52"></i>
               </div>
-              <a class="card__link" href="07-stay-pension.html">템플릿 열기
-                <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-              </a>
+              <div class="card__actions">
+                <a class="card__link" href="07-stay-pension.html">템플릿 보기
+                  <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+                </a>
+                <a class="card__link card__link--admin" href="admin/07-stay-pension-admin.html">어드민 보기
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -507,9 +576,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <div class="card__palette">
                 <i style="background:#FAF3E7"></i><i style="background:#33231A"></i><i style="background:#B4552F"></i>
               </div>
-              <a class="card__link" href="08-fnb-franchise.html">템플릿 열기
-                <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-              </a>
+              <div class="card__actions">
+                <a class="card__link" href="08-fnb-franchise.html">템플릿 보기
+                  <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+                </a>
+                <a class="card__link card__link--admin" href="admin/08-fnb-franchise-admin.html">어드민 보기
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -540,9 +614,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
               <div class="card__palette">
                 <i style="background:#FDFAF6"></i><i style="background:#C9A96A"></i><i style="background:#2B2724"></i>
               </div>
-              <a class="card__link" href="09-wedding-studio.html">템플릿 열기
-                <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-              </a>
+              <div class="card__actions">
+                <a class="card__link" href="09-wedding-studio.html">템플릿 보기
+                  <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+                </a>
+                <a class="card__link card__link--admin" href="admin/09-wedding-studio-admin.html">어드민 보기
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         </article>
