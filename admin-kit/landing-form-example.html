@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 상담 신청 · 랜딩페이지 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+  :root{
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --brand:#3b5bfd; --brand-2:#6d3bfd; --bg:#f7f8fc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    letter-spacing:-.01em;word-break:keep-all;
+  }
+  .page{max-width:1040px;margin:0 auto;padding:48px 20px 80px;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start;}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);
+    background:#eef1ff;padding:5px 12px;border-radius:999px;margin-bottom:16px;}
+  h1{font-size:36px;line-height:1.28;letter-spacing:-.04em;margin:0 0 14px;font-weight:800;}
+  h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand),var(--brand-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lead{color:var(--muted);font-size:17px;margin:0 0 26px;}
+  .points{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:11px;}
+  .points li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#334155;}
+  .points .tick{flex:0 0 22px;height:22px;border-radius:50%;background:#e8f7ee;color:#15803d;
+    display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px;}
+  .trust{display:flex;gap:22px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;}
+  .trust b{display:block;font-size:20px;color:var(--ink);letter-spacing:-.03em;}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;
+    box-shadow:0 24px 50px -30px rgba(15,23,42,.3);}
+  .card h2{margin:0 0 4px;font-size:20px;letter-spacing:-.03em;}
+  .card .sub{margin:0 0 20px;font-size:13.5px;color:var(--muted);}
+  label{display:block;font-size:13px;font-weight:700;color:#334155;margin:0 0 6px;}
+  .req{color:#dc2626;}
+  .field{margin-bottom:15px;}
+  input[type=text],input[type=tel],select,textarea{
+    width:100%;border:1px solid #d6dde9;border-radius:12px;padding:12px 13px;font-size:15px;
+    font-family:inherit;background:#fbfcfe;transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);background:#fff;
+    box-shadow:0 0 0 3px rgba(59,91,253,.13);}
+  textarea{min-height:92px;resize:vertical;line-height:1.6;}
+  select{appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.6 6 7.6l3-3' fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;background-size:12px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .agree{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin:4px 0 18px;}
+  .agree input{margin-top:3px;width:16px;height:16px;accent-color:var(--brand);}
+  button.submit{
+    width:100%;height:52px;border:0;border-radius:13px;color:#fff;font-size:16px;font-weight:800;
+    background:linear-gradient(145deg,var(--brand),var(--brand-2));cursor:pointer;
+    box-shadow:0 14px 28px -16px var(--brand);transition:filter .15s,transform .12s;
+  }
+  button.submit:hover{filter:brightness(1.05);}
+  button.submit:active{transform:scale(.99);}
+  button.submit:disabled{opacity:.6;cursor:not-allowed;}
+  .form-note{margin:12px 0 0;font-size:12px;color:#94a3b8;text-align:center;}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;overflow:hidden;}
+
+  .msg{display:none;border-radius:13px;padding:14px 15px;font-size:14px;margin-bottom:16px;line-height:1.55;}
+  .msg.show{display:block;}
+  .msg.ok{background:#e8f7ee;color:#15803d;border:1px solid #bfe8cf;}
+  .msg.err{background:#fdecec;color:#b91c1c;border:1px solid #f6c9c9;}
+  .msg .big{font-weight:800;font-size:15px;display:block;margin-bottom:3px;}
+  .msg code{background:#fff;padding:2px 7px;border-radius:6px;font-size:13px;}
+
+  @media (max-width:900px){
+    .page{grid-template-columns:1fr;gap:28px;padding:32px 16px 64px;}
+    h1{font-size:29px;}
+    .lead{font-size:15.5px;}
+    .row2{grid-template-columns:1fr;}
+    .trust{gap:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <!-- ── 왼쪽: 소개 ─────────────────────────────────────────────── -->
+  <section>
+    <span class="eyebrow">무료 상담 · 24시간 접수</span>
+    <h1>홈페이지 제작,<br><em>상담부터 견적까지</em> 한 번에</h1>
+    <p class="lead">랜딩페이지 · 쇼핑몰 · 기업 홈페이지까지.
+      신청서를 남겨 주시면 영업일 기준 24시간 안에 담당자가 직접 연락드립니다.</p>
+
+    <ul class="points">
+      <li><span class="tick">✓</span><span>상담·견적 <b>무료</b> — 부담 없이 문의하세요</span></li>
+      <li><span class="tick">✓</span><span>기획 → 디자인 → 개발 → 오픈까지 <b>한 곳</b>에서</span></li>
+      <li><span class="tick">✓</span><span>오픈 후 <b>1년 무상 유지보수</b> 포함</span></li>
+    </ul>
+
+    <div class="trust">
+      <div><b>210+</b>누적 프로젝트</div>
+      <div><b>4.9/5</b>고객 만족도</div>
+      <div><b>24h</b>평균 회신</div>
+    </div>
+  </section>
+
+  <!-- ── 오른쪽: 상담 신청 폼 ──────────────────────────────────── -->
+  <section class="card">
+    <h2>무료 상담 신청</h2>
+    <p class="sub">1분이면 끝납니다. 남겨 주신 정보는 상담 목적으로만 사용됩니다.</p>
+
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+    <form id="consultForm" novalidate>
+      <div class="row2">
+        <div class="field">
+          <label for="name">이름 <span class="req">*</span></label>
+          <input id="name" name="name" type="text" placeholder="홍길동" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">연락처 <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" placeholder="010-1234-5678" autocomplete="tel" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="category">문의 유형</label>
+        <select id="category" name="category">
+          <option value="랜딩페이지 제작">랜딩페이지 제작</option>
+          <option value="쇼핑몰 제작">쇼핑몰 제작</option>
+          <option value="기업 홈페이지">기업 홈페이지</option>
+          <option value="상담 예약 시스템">상담 예약 시스템</option>
+          <option value="웹 유지보수">웹 유지보수</option>
+          <option value="기타">기타</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="budget">예상 예산</label>
+        <select id="budget" name="budget">
+          <option value="100만원 이하">100만원 이하</option>
+          <option value="100~300만원" selected>100~300만원</option>
+          <option value="300~500만원">300~500만원</option>
+          <option value="500만원 이상">500만원 이상</option>
+          <option value="협의">협의</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="memo">문의 내용</label>
+        <textarea id="memo" name="memo" placeholder="원하시는 페이지, 참고 사이트, 원하는 오픈 일정 등을 적어 주세요."></textarea>
+      </div>
+
+      <!-- 스팸 봇 차단용 (사람에게는 보이지 않음) -->
+      <div class="hp" aria-hidden="true">
+        <label for="company_url">회사 홈페이지</label>
+        <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <label class="agree">
+        <input type="checkbox" id="agree" required>
+        <span>[필수] 개인정보 수집·이용에 동의합니다. (이름, 연락처 / 상담 진행 목적 / 상담 완료 후 3개월 보관)</span>
+      </label>
+
+      <button class="submit" id="submitBtn" type="submit">무료 상담 신청하기</button>
+      <p class="form-note">신청 즉시 담당자에게 알림이 전달됩니다. 영업일 24시간 내 연락드려요.</p>
+    </form>
+  </section>
+</div>
+
+<script>
+/* =============================================================================
+   ★ 여기 한 줄만 바꾸면 됩니다.
+   Google Apps Script 웹앱을 배포한 뒤 나온 /exec 주소를 넣으세요.
+   ========================================================================== */
+var WEBAPP_URL = 'https://script.google.com/macros/s/PASTE_YOUR_DEPLOYMENT_ID/exec';
+
+var SEND_SOURCE = 'landing-consult';   // 시트 '유입경로' 열에 기록될 값
+
+(function () {
+  var form = document.getElementById('consultForm');
+  var msg = document.getElementById('msg');
+  var btn = document.getElementById('submitBtn');
+
+  function show(kind, title, desc) {
+    msg.className = 'msg show ' + kind;
+    msg.innerHTML = '<span class="big">' + title + '</span>' + (desc || '');
+    msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function hide() { msg.className = 'msg'; }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    hide();
+
+    var name = form.name.value.trim();
+    var phone = form.phone.value.trim().replace(/[^\d+\-]/g, '');
+    var digits = (phone.match(/\d/g) || []).length;
+    var agree = document.getElementById('agree').checked;
+
+    if (!name) { show('err', '이름을 입력해 주세요.'); form.name.focus(); return; }
+    if (digits < 9) { show('err', '연락처를 정확히 입력해 주세요.'); form.phone.focus(); return; }
+    if (!agree) { show('err', '개인정보 수집·이용에 동의해 주세요.'); return; }
+    if (document.getElementById('company_url').value) { return; } // 봇
+
+    if (WEBAPP_URL.indexOf('PASTE_YOUR') !== -1) {
+      show('err', '웹앱 주소가 설정되지 않았습니다.',
+        'landing-form-example.html 위쪽의 <code>WEBAPP_URL</code> 에 Apps Script 배포 주소를 넣어 주세요.');
+      return;
+    }
+
+    var payload = {
+      name: name,
+      phone: phone,
+      category: form.category.value,
+      budget: form.budget.value,
+      memo: form.memo.value.trim(),
+      source: SEND_SOURCE + (location.search ? '?' + location.search.slice(1) : '')
+    };
+
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = '신청 중…';
+
+    /* Content-Type 을 지정하지 않으면 text/plain 으로 전송되어
+       CORS 프리플라이트(OPTIONS)가 발생하지 않습니다. Apps Script 필수 설정. */
+    fetch(WEBAPP_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    })
+      .then(function (res) { return res.text(); })
+      .then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (e) { data = null; }
+
+        if (data && data.ok) {
+          show('ok', '상담 신청이 접수되었습니다 🎉',
+            '접수번호 <code>' + data.receiptId + '</code><br>영업일 24시간 안에 연락드리겠습니다.');
+          form.reset();
+          btn.textContent = '신청 완료';
+          setTimeout(function () { btn.textContent = label; }, 5000);
+          return;
+        }
+        throw new Error((data && data.error) ? data.error : '접수에 실패했습니다.');
+      })
+      .catch(function (err) {
+        show('err', '신청을 보내지 못했습니다.',
+          (err && err.message ? err.message + '<br>' : '') +
+          '잠시 후 다시 시도하시거나 <b>010-0000-0000</b> 으로 전화 주세요.');
+        btn.textContent = label;
+      })
+      .then(function () {
+        btn.disabled = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>
