@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모브 스튜디오 MOUV | 1:1 기구 필라테스 · 바디 PT · 소그룹 요가</title>
+<meta name="description" content="성수동 모브 스튜디오. 1:1 기구 필라테스, 바디 PT, 소그룹 요가를 한 공간에서. 1일 체험 15,000원으로 먼저 경험해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="모브 스튜디오 MOUV | 몸의 움직임을 다시 배우는 곳">
+<meta property="og:description" content="기구 필라테스·바디 PT·소그룹 요가. 정원 6명 소수정예, 1일 체험 예약 받습니다.">
+<meta name="theme-color" content="#F4EEE2">
+
+<!-- 폰트: Pretendard(본문·제목) + Barlow Condensed(영문 라벨·숫자). CDN이라 별도 설치가 필요 없습니다. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&display=swap">
+
+<style>
+/* =========================================================
+   06 · 필라테스 / PT / 요가 랜딩 템플릿
+   브랜드: 모브 스튜디오 (MOUV STUDIO)
+   수정 포인트: 아래 :root 변수만 바꾸면 색·타이포가 한 번에 바뀝니다.
+   ========================================================= */
+:root{
+  --sand:#F4EEE2;
+  --sand-2:#EAE1D1;
+  --sand-3:#DCCFB8;
+  --white:#FFFDF8;
+  --sage:#6E7C5B;
+  --sage-dp:#4E5A3D;
+  --sage-lt:#A8B394;
+  --olive:#3B4433;
+  --charcoal:#22241E;
+  --ink:#3A3D34;
+  --muted:#767B6C;
+  --line:rgba(34,36,30,.14);
+  --line-soft:rgba(34,36,30,.07);
+
+  --font-body:'Pretendard Variable',Pretendard,'Noto Sans KR',system-ui,-apple-system,sans-serif;
+  --font-cond:'Barlow Condensed','Pretendard Variable',sans-serif;
+
+  --container:1200px;
+  --pad:clamp(20px,5vw,40px);
+  --sec:clamp(66px,7.5vw,112px);
+  --radius:16px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --shadow:0 26px 60px -40px rgba(34,36,30,.6);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--sand);color:var(--charcoal);
+  font-family:var(--font-body);font-size:16px;line-height:1.72;letter-spacing:-.012em;
+  word-break:keep-all;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+select,input,textarea{font:inherit;color:inherit}
+svg{display:block}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--sage-dp);outline-offset:3px;border-radius:4px}
+
+.skip{position:absolute;left:-9999px;top:0;padding:12px 20px;background:var(--charcoal);color:#fff;z-index:200}
+.skip:focus{left:12px;top:12px}
+
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--pad)}
+.section{padding-block:var(--sec)}
+.section--tight{padding-block:clamp(48px,5.5vw,76px)}
+.bg-white{background:var(--white)}
+.bg-sand-2{background:var(--sand-2)}
+
+/* ---------- 타이포그래피 ---------- */
+h1,h2{font-weight:800;line-height:1.18;letter-spacing:-.035em}
+h1{font-size:clamp(2.1rem,5.2vw,3.9rem)}
+h2{font-size:clamp(1.66rem,3.3vw,2.6rem)}
+h3{font-size:clamp(1.02rem,1.4vw,1.18rem);font-weight:700;line-height:1.5;letter-spacing:-.025em}
+.label{
+  font-family:var(--font-cond);font-size:.86rem;font-weight:600;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--sage-dp);display:inline-flex;align-items:center;gap:9px;
+}
+.label::before{content:"";width:22px;height:2px;background:var(--sage);flex:none}
+.lead{font-size:clamp(.98rem,1.18vw,1.06rem);color:var(--ink);line-height:1.82}
+.muted{color:var(--muted)}
+.tiny{font-size:.79rem;line-height:1.65;color:var(--muted)}
+.big-num{font-family:var(--font-cond);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+
+/* ---------- 버튼 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  padding:15px 28px;border-radius:999px;border:1px solid transparent;
+  font-weight:700;font-size:.94rem;letter-spacing:-.02em;white-space:nowrap;
+  transition:transform .35s var(--ease),background .35s,color .35s,border-color .35s,box-shadow .35s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn--primary{background:var(--olive);color:var(--sand);box-shadow:0 16px 32px -20px rgba(59,68,51,.85)}
+.btn--primary:hover{background:#2E3628}
+.btn--sage{background:var(--sage);color:#FBF8F0}
+.btn--sage:hover{background:var(--sage-dp)}
+.btn--ghost{border-color:rgba(34,36,30,.28);color:var(--charcoal)}
+.btn--ghost:hover{border-color:var(--charcoal);background:rgba(34,36,30,.05)}
+.btn--light{background:var(--sand);color:var(--olive)}
+.btn--outline-light{border-color:rgba(244,238,226,.45);color:#F6F1E6}
+.btn--outline-light:hover{background:rgba(244,238,226,.12)}
+.btn--block{width:100%}
+.btn__arrow{width:15px;height:15px;transition:transform .35s var(--ease)}
+.btn:hover .btn__arrow{transform:translateX(3px)}
+
+/* ---------- 헤더 ---------- */
+.topbar{background:var(--olive);color:#DCD8C8;font-size:.77rem}
+.topbar__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:38px}
+.topbar__note{display:flex;align-items:center;gap:9px;opacity:.9}
+.topbar__dot{width:6px;height:6px;border-radius:50%;background:var(--sage-lt);flex:none;animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.topbar__tel{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#F1ECDC}
+.topbar__tel:hover{color:var(--sage-lt)}
+
+.site-header{
+  position:sticky;top:0;z-index:90;background:rgba(244,238,226,.9);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s;
+}
+.site-header.is-scrolled{border-bottom-color:var(--line);box-shadow:0 12px 28px -28px rgba(34,36,30,.7)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.logo{display:inline-flex;align-items:center;gap:11px;flex:none}
+.logo__mark{width:36px;height:36px;border-radius:50%;background:var(--olive);color:var(--sand);display:grid;place-items:center;font-family:var(--font-cond);font-size:1.06rem;letter-spacing:.06em;flex:none}
+.logo__text{display:flex;flex-direction:column;line-height:1.1}
+.logo__ko{font-size:1.02rem;font-weight:800;letter-spacing:-.03em}
+.logo__en{font-family:var(--font-cond);font-size:.6rem;letter-spacing:.3em;color:var(--muted);margin-top:4px}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{font-size:.9rem;font-weight:600;color:var(--ink);position:relative;padding-block:6px}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--sage);transition:width .35s var(--ease)}
+.nav a:hover::after{width:100%}
+.header__actions{display:flex;align-items:center;gap:10px}
+.header__call{font-family:var(--font-cond);font-size:.98rem;letter-spacing:.05em;font-weight:600;display:none}
+.header__actions .btn{padding:11px 21px;font-size:.87rem}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center}
+.burger span{display:block;width:17px;height:1.5px;background:var(--charcoal);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:17px;height:1.5px;background:var(--charcoal);transition:transform .3s var(--ease),opacity .3s}
+.burger span::before{top:-5.5px}
+.burger span::after{top:5.5px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(5.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-5.5px) rotate(-45deg)}
+.mobile-nav{
+  position:fixed;inset:0;z-index:88;background:var(--sand);padding:92px var(--pad) 36px;
+  display:flex;flex-direction:column;gap:2px;transform:translateY(-100%);opacity:0;pointer-events:none;
+  transition:transform .45s var(--ease),opacity .3s;overflow-y:auto;
+}
+.mobile-nav.is-open{transform:none;opacity:1;pointer-events:auto}
+.mobile-nav a{font-size:1.32rem;font-weight:700;letter-spacing:-.03em;padding-block:14px;border-bottom:1px solid var(--line-soft)}
+.mobile-nav .btn{margin-top:22px}
+.mobile-nav__foot{margin-top:auto;padding-top:26px;display:grid;gap:4px;font-size:.84rem;color:var(--muted)}
+
+/* ---------- 히어로 ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--olive);color:var(--sand)}
+.hero__bg{position:absolute;inset:0;z-index:-2}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:center 58%;display:block}
+.hero__bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(96deg,rgba(26,31,23,.93) 0%,rgba(30,36,27,.8) 42%,rgba(30,36,27,.34) 72%,rgba(30,36,27,.5) 100%);
+}
+.hero__inner{position:relative;padding-block:clamp(52px,7vw,104px) clamp(34px,4vw,58px)}
+.hero__copy{max-width:600px}
+.hero__chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
+  border:1px solid rgba(244,238,226,.3);background:rgba(28,33,25,.34);backdrop-filter:blur(4px);
+  font-size:.75rem;font-weight:600;color:#EAE5D6;
+}
+.chip__dot{width:5px;height:5px;border-radius:50%;background:var(--sage-lt);flex:none}
+.hero h1{margin-bottom:20px;color:#FBF8F0}
+.hero h1 em{font-style:normal;color:#DCE4C8}
+.hero__sub{max-width:470px;margin-bottom:30px;color:rgba(244,238,226,.82)}
+.hero .lead.hero__sub{color:rgba(244,238,226,.82)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero__stats{
+  position:relative;margin-top:clamp(34px,5vw,58px);display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  border-top:1px solid rgba(244,238,226,.22);padding-top:22px;max-width:560px;
+}
+.hero__stats div{display:flex;flex-direction:column;gap:1px}
+.hero__stats strong{font-family:var(--font-cond);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600;line-height:1.1;color:#FBF8F0}
+.hero__stats span{font-size:.72rem;color:rgba(244,238,226,.66);letter-spacing:.02em}
+
+/* 히어로 플로팅 카드 */
+.hero__float{
+  position:absolute;right:var(--pad);bottom:clamp(34px,4vw,58px);width:min(300px,42vw);
+  background:rgba(251,248,240,.96);backdrop-filter:blur(8px);border-radius:14px;
+  padding:18px 20px;color:var(--charcoal);box-shadow:0 30px 60px -34px rgba(0,0,0,.8);
+}
+.hero__float p{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.hero__float strong{display:block;font-size:1rem;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.hero__float ul{display:grid;gap:6px;font-size:.82rem}
+.hero__float li{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed rgba(34,36,30,.16);padding-top:6px}
+.hero__float li span:last-child{font-family:var(--font-cond);font-size:.9rem;letter-spacing:.04em;color:var(--sage-dp)}
+
+/* ---------- 무브 스트립 ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--white);overflow:hidden}
+.marquee__inner{display:flex;gap:38px;align-items:center;justify-content:center;flex-wrap:wrap;padding-block:16px;font-family:var(--font-cond);font-size:.94rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-dp)}
+.marquee__item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.marquee__item::before{content:"";width:5px;height:5px;background:var(--sage);border-radius:50%}
+
+/* ---------- 섹션 헤드 ---------- */
+.sec-head{max-width:660px;margin-bottom:clamp(30px,3.8vw,48px)}
+.sec-head .label{margin-bottom:14px}
+.sec-head h2{margin-bottom:14px}
+.sec-head--split{max-width:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px}
+.sec-head--split > div{max-width:600px}
+
+/* ---------- 프로그램 ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(20px,2.6vw,30px)}
+.tab{
+  padding:9px 17px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.6);
+  font-size:.84rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;
+  transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease);
+}
+.tab:hover{transform:translateY(-1px);border-color:var(--sage)}
+.tab[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:var(--sand)}
+.programs{display:grid;gap:16px;grid-template-columns:1fr}
+.pcard{
+  position:relative;background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:clamp(22px,2.6vw,30px);display:flex;flex-direction:column;gap:11px;
+  transition:transform .4s var(--ease),box-shadow .4s,border-color .4s,opacity .3s;
+}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(110,124,91,.4)}
+.pcard.is-hidden{display:none}
+.pcard__head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pcard__cat{font-family:var(--font-cond);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-dp)}
+.pcard__cap{font-size:.7rem;font-weight:700;color:var(--olive);background:var(--sand-2);padding:3px 9px;border-radius:999px}
+.pcard h3{font-size:1.16rem;letter-spacing:-.03em}
+.pcard p{font-size:.87rem;color:var(--muted);line-height:1.75}
+.pcard__meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--ink)}
+.pcard__meta span{display:inline-flex;align-items:center;gap:5px}
+.pcard__meta svg{width:13px;height:13px;stroke:var(--sage-dp);fill:none;stroke-width:1.7}
+.pcard__foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line-soft);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pcard__price{font-size:1.04rem;font-weight:800;letter-spacing:-.03em}
+.pcard__price small{font-size:.74rem;font-weight:600;color:var(--muted);margin-left:4px}
+.pcard__go{font-size:.8rem;font-weight:700;color:var(--sage-dp);display:inline-flex;align-items:center;gap:5px}
+.pcard__go svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .35s var(--ease)}
+.pcard:hover .pcard__go svg{transform:translateX(3px)}
+.filter-count{font-size:.8rem;color:var(--muted);margin-top:16px}
+
+/* ---------- 시간표 ---------- */
+.schedule{background:var(--olive);color:var(--sand);position:relative;overflow:hidden}
+.schedule::before{content:"";position:absolute;inset:auto -10% -30% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(168,179,148,.22),transparent 70%);pointer-events:none}
+.schedule .label{color:var(--sage-lt)}
+.schedule h2{color:#FBF8F0}
+.schedule .lead{color:rgba(244,238,226,.78)}
+.day-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:clamp(22px,3vw,34px) 0 18px;scrollbar-width:none}
+.day-tabs::-webkit-scrollbar{display:none}
+.day-tab{
+  flex:0 0 auto;padding:10px 18px;border-radius:8px;border:1px solid rgba(244,238,226,.24);
+  color:rgba(244,238,226,.8);font-size:.86rem;font-weight:700;white-space:nowrap;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.day-tab:hover{border-color:rgba(244,238,226,.5)}
+.day-tab[aria-pressed="true"]{background:var(--sand);color:var(--olive);border-color:var(--sand)}
+.timetable{border-top:1px solid rgba(244,238,226,.2);max-width:940px}
+.slot{
+  display:grid;grid-template-columns:74px 1fr auto;gap:10px 16px;align-items:center;
+  padding:16px 4px;border-bottom:1px solid rgba(244,238,226,.14);
+}
+.slot__time{font-family:var(--font-cond);font-size:1.02rem;letter-spacing:.05em;color:var(--sage-lt)}
+.slot__name{font-weight:700;font-size:.94rem;color:#FBF8F0;line-height:1.4}
+.slot__name small{display:block;font-weight:500;font-size:.76rem;color:rgba(244,238,226,.6);margin-top:2px;letter-spacing:0}
+.slot__left{font-family:var(--font-cond);font-size:.84rem;letter-spacing:.06em;color:var(--sand);white-space:nowrap}
+.slot__left.is-full{color:rgba(244,238,226,.42)}
+.schedule__note{margin-top:16px;font-size:.78rem;color:rgba(244,238,226,.6);max-width:940px}
+.schedule__cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- 공간 ---------- */
+.studio{display:grid;gap:clamp(26px,4vw,54px);grid-template-columns:1fr;align-items:center}
+.studio__art{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+.studio__art img{width:100%;height:100%;object-fit:cover;object-position:center 64%;display:block}
+.studio__badge{
+  position:absolute;left:16px;bottom:16px;background:rgba(251,248,240,.94);color:var(--olive);
+  border-radius:999px;padding:7px 15px;font-size:.74rem;font-weight:700;letter-spacing:-.01em;
+}
+.studio__list{display:grid;gap:11px;margin-top:24px}
+.studio__list li{display:flex;gap:11px;align-items:flex-start;font-size:.89rem;color:var(--ink)}
+.studio__list svg{width:17px;height:17px;flex:none;margin-top:3px;stroke:var(--sage-dp);fill:none;stroke-width:1.7}
+
+/* ---------- 강사 ---------- */
+.coaches{display:grid;gap:16px;grid-template-columns:1fr}
+.coach{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);padding:clamp(22px,2.6vw,28px);display:flex;flex-direction:column;gap:12px}
+.coach__top{display:flex;align-items:center;gap:14px}
+.coach__avatar{
+  width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--sage),var(--olive));color:#F4EEE2;
+  font-family:var(--font-cond);font-size:1.2rem;letter-spacing:.06em;box-shadow:inset 0 0 0 1px rgba(244,238,226,.28);
+}
+.coach__role{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--sage-dp);text-transform:uppercase}
+.coach h3{font-size:1.04rem}
+.coach ul{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.coach li::before{content:"— ";color:var(--sage)}
+.coach__tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line-soft)}
+.coach__tags span{font-size:.7rem;font-weight:700;color:var(--sage-dp);background:rgba(110,124,91,.12);padding:3px 8px;border-radius:4px}
+
+/* ---------- 후기 ---------- */
+.reviews{display:grid;gap:16px;grid-template-columns:1fr}
+.review{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);padding:clamp(22px,2.6vw,28px);display:flex;flex-direction:column;gap:12px}
+.review__stars{display:flex;gap:3px;color:var(--sage)}
+.review__stars svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.review p{font-size:.92rem;line-height:1.8;color:var(--ink)}
+.review__who{font-size:.78rem;color:var(--muted);margin-top:auto;padding-top:10px;border-top:1px solid var(--line-soft)}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;border-top:1px solid var(--line)}
+.faq__item{border-bottom:1px solid var(--line)}
+.faq__q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 2px;text-align:left;font-size:.99rem;font-weight:700;letter-spacing:-.025em;transition:color .3s}
+.faq__q:hover{color:var(--sage-dp)}
+.faq__q .icon{position:relative;width:22px;height:22px;flex:none}
+.faq__q .icon::before,.faq__q .icon::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1.6px;background:currentColor;transform:translate(-50%,-50%);transition:transform .35s var(--ease),opacity .3s}
+.faq__q .icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq__q[aria-expanded="true"] .icon::after{transform:translate(-50%,-50%) rotate(0);opacity:0}
+.faq__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--ease)}
+.faq__item.is-open .faq__a{grid-template-rows:1fr}
+.faq__a > div{overflow:hidden}
+.faq__a p{padding:0 36px 22px 2px;font-size:.89rem;color:var(--ink);line-height:1.85}
+
+/* ---------- 체험 신청 ---------- */
+.trial{position:relative;background:var(--charcoal);color:var(--sand);overflow:hidden}
+.trial::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(44% 52% at 88% 6%,rgba(110,124,91,.34),transparent 70%),radial-gradient(40% 46% at 4% 96%,rgba(168,179,148,.14),transparent 72%)}
+.trial__grid{position:relative;display:grid;gap:clamp(30px,4vw,56px);grid-template-columns:1fr}
+.trial .label{color:var(--sage-lt)}
+.trial h2{color:#FBF8F0}
+.trial .lead{color:rgba(244,238,226,.78)}
+.trial__info{display:grid;gap:13px;margin-top:28px}
+.trial__info li{display:flex;gap:11px;align-items:flex-start;font-size:.87rem;color:rgba(244,238,226,.82)}
+.trial__info svg{width:17px;height:17px;flex:none;margin-top:3px;stroke:var(--sage-lt);fill:none;stroke-width:1.6}
+.trial__price{margin-top:28px;display:flex;align-items:baseline;gap:10px;padding-top:20px;border-top:1px solid rgba(244,238,226,.2)}
+.trial__price strong{font-family:var(--font-cond);font-size:2.3rem;font-weight:600;letter-spacing:.02em;color:#FBF8F0;line-height:1}
+.trial__price span{font-size:.82rem;color:rgba(244,238,226,.68)}
+
+.form-card{background:var(--white);color:var(--charcoal);border-radius:18px;padding:clamp(22px,3vw,34px);box-shadow:0 40px 80px -44px rgba(0,0,0,.85)}
+.form-card__head{margin-bottom:18px}
+.form-card__head h3{font-size:1.1rem;margin-bottom:5px}
+.form-card__head p{font-size:.82rem;color:var(--muted)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field__label{font-size:.81rem;font-weight:700;color:var(--ink)}
+.field__label .req{color:var(--sage-dp);margin-left:3px}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 14px;border:1px solid rgba(34,36,30,.18);border-radius:10px;
+  background:#FCFAF5;font-size:.91rem;transition:border-color .25s,box-shadow .25s,background .25s;
+}
+.field textarea{resize:vertical;min-height:80px}
+.field input::placeholder,.field textarea::placeholder{color:#A5A99B}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sage);background:#fff;box-shadow:0 0 0 3px rgba(110,124,91,.16)}
+.field.is-invalid input,.field.is-invalid select{border-color:#B04A34;background:#FFF7F4}
+.field__error{display:none;font-size:.75rem;color:#A7402C}
+.field.is-invalid .field__error{display:block}
+.field-row{display:grid;gap:14px;grid-template-columns:1fr}
+.check{display:flex;align-items:flex-start;gap:9px;margin:4px 0 16px;font-size:.79rem;color:var(--muted)}
+.check input{width:17px;height:17px;flex:none;margin-top:2px;accent-color:var(--sage-dp)}
+.check button{color:var(--sage-dp);text-decoration:underline;font-size:.79rem;padding:0}
+.form-note{font-size:.71rem;color:var(--muted);text-align:center;margin-top:10px;line-height:1.6}
+.form-success{display:none;text-align:center;padding:22px 4px}
+.form-success__icon{width:60px;height:60px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;background:rgba(110,124,91,.14);border:1px solid rgba(110,124,91,.4)}
+.form-success__icon svg{width:25px;height:25px;stroke:var(--sage-dp);fill:none;stroke-width:2}
+.form-success h3{margin-bottom:7px}
+.form-success p{font-size:.87rem;color:var(--muted);margin-bottom:18px}
+.form-card.is-done form{display:none}
+.form-card.is-done .form-success{display:block}
+
+/* ---------- 푸터 ---------- */
+.footer{background:var(--sand-2);padding-block:clamp(42px,5.5vw,64px) 28px;font-size:.84rem}
+.footer__grid{display:grid;gap:28px;grid-template-columns:1fr}
+.footer__brand .logo{margin-bottom:13px}
+.footer__desc{color:var(--muted);max-width:320px;font-size:.81rem;line-height:1.8}
+.footer__col h4{font-family:var(--font-cond);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-dp);margin-bottom:11px}
+.footer__col li{margin-bottom:7px;color:var(--ink)}
+.footer__col a:hover{color:var(--sage-dp)}
+.hours{display:grid;gap:4px;font-size:.81rem}
+.hours div{display:flex;justify-content:space-between;gap:14px;color:var(--muted)}
+.hours div strong{color:var(--ink);font-weight:600}
+.footer__bottom{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:.73rem;color:var(--muted)}
+.footer__links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- 모달 ---------- */
+.modal{position:fixed;inset:0;z-index:150;display:none;padding:20px;overflow-y:auto}
+.modal.is-open{display:grid;place-items:center}
+.modal__backdrop{position:fixed;inset:0;background:rgba(22,24,19,.6);backdrop-filter:blur(3px)}
+.modal__panel{position:relative;width:min(100%,540px);background:var(--white);border-radius:14px;padding:clamp(22px,4vw,32px);box-shadow:0 40px 90px -44px rgba(0,0,0,.8);animation:modalIn .35s var(--ease)}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.modal__close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.modal__close:hover{background:var(--sand-2)}
+.modal h3{margin-bottom:11px;font-size:1.06rem}
+.modal__body{font-size:.84rem;color:var(--ink);line-height:1.85;display:grid;gap:9px;max-height:54vh;overflow-y:auto;padding-right:5px}
+.modal__body h4{font-size:.85rem;font-weight:700;margin-top:3px}
+.modal__body ul{list-style:disc;padding-left:18px;display:grid;gap:3px;color:var(--muted)}
+
+/* ---------- 토스트 ---------- */
+.toast-wrap{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:200;display:grid;gap:10px;width:max-content;max-width:calc(100% - 32px)}
+.toast{display:flex;align-items:center;gap:9px;padding:13px 19px;border-radius:999px;background:rgba(34,36,30,.96);color:#F4EEE2;font-size:.85rem;font-weight:600;box-shadow:0 18px 40px -22px rgba(0,0,0,.85);animation:toastIn .35s var(--ease)}
+.toast svg{width:16px;height:16px;stroke:var(--sage-lt);fill:none;stroke-width:2;flex:none}
+.toast.is-out{animation:toastOut .3s var(--ease) forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+
+/* ---------- 모바일 하단 CTA ---------- */
+.mobile-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:8px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(244,238,226,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+}
+.mobile-cta .btn{flex:1;padding:13px 16px;font-size:.87rem}
+.mobile-cta .btn--ghost{flex:0 0 92px;background:#fff}
+
+/* ---------- 등장 애니메이션 ---------- */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.is-in{opacity:1;transform:none}
+.js .reveal[data-delay="1"]{transition-delay:.08s}
+.js .reveal[data-delay="2"]{transition-delay:.16s}
+.js .reveal[data-delay="3"]{transition-delay:.24s}
+
+/* ---------- 반응형 ---------- */
+@media (min-width:720px){
+  .field-row{grid-template-columns:1fr 1fr}
+  .programs{grid-template-columns:repeat(2,1fr)}
+  .coaches{grid-template-columns:repeat(2,1fr)}
+  .reviews{grid-template-columns:repeat(2,1fr)}
+  .footer__grid{grid-template-columns:1.5fr 1fr 1fr}
+  .slot{grid-template-columns:86px 1fr auto}
+}
+@media (min-width:960px){
+  .header__call{display:inline-flex}
+  .hero__inner{padding-block:clamp(76px,8vw,132px) clamp(46px,5vw,76px)}
+  .programs{grid-template-columns:repeat(3,1fr)}
+  .coaches{grid-template-columns:repeat(3,1fr)}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .studio{grid-template-columns:1.05fr .95fr}
+  .trial__grid{grid-template-columns:1fr 1fr;align-items:center}
+  .footer__grid{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+  .mobile-cta{display:none}
+  .topbar__inner{height:42px}
+}
+@media (max-width:959px){
+  .nav,.header__call{display:none}
+  .burger{display:inline-flex}
+  .header__actions .btn--primary{display:none}
+  .body-nav-open{overflow:hidden}
+  body{padding-bottom:72px}
+  .hero__float{display:none}
+}
+@media (max-width:719px){
+  .topbar__note{display:none}
+  .topbar__inner{justify-content:center;height:34px}
+  .hero__stats{gap:10px}
+  .hero__stats span{font-size:.68rem}
+  .trial__price strong{font-size:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- ===================== 상단 안내 바 ===================== -->
+<div class="topbar">
+  <div class="container topbar__inner">
+    <p class="topbar__note"><span class="topbar__dot"></span>오늘 1일 체험 잔여 3자리 · 평일 07:00 – 22:00</p>
+    <a class="topbar__tel" href="tel:0212345678">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5c0 8.3 6.7 15 15 15l2-3.5-4.6-2-2 2a13 13 0 0 1-4.9-4.9l2-2-2-4.6L4 5Z"/></svg>
+      02-1234-5678
+    </a>
+  </div>
+</div>
+
+<!-- ===================== 헤더 ===================== -->
+<header class="site-header" id="header">
+  <div class="container header__inner">
+    <a class="logo" href="#top" aria-label="모브 스튜디오 홈">
+      <span class="logo__mark" aria-hidden="true">M</span>
+      <span class="logo__text">
+        <span class="logo__ko">모브 스튜디오</span>
+        <span class="logo__en">MOUV STUDIO</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#programs">프로그램</a>
+      <a href="#schedule">시간표</a>
+      <a href="#studio">공간</a>
+      <a href="#coaches">강사</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__call" href="tel:0212345678">02-1234-5678</a>
+      <a class="btn btn--primary" href="#trial">1일 체험 예약</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 모바일 메뉴 -->
+<nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+  <a href="#programs">프로그램</a>
+  <a href="#schedule">시간표</a>
+  <a href="#studio">공간</a>
+  <a href="#coaches">강사</a>
+  <a href="#reviews">수강 후기</a>
+  <a href="#faq">자주 묻는 질문</a>
+  <a class="btn btn--primary btn--block" href="#trial">1일 체험 예약</a>
+  <div class="mobile-nav__foot">
+    <span>서울 성동구 연무장길 00, 2층</span>
+    <span>02-1234-5678 · 평일 07:00 – 22:00</span>
+  </div>
+</nav>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ===================== 히어로 ===================== -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <img src="assets/fitness-hero.jpg" alt=""
+           width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <div class="hero__chips reveal">
+          <span class="chip"><span class="chip__dot"></span>정원 6명 소수정예</span>
+          <span class="chip">성수 · 2021년 오픈</span>
+        </div>
+        <h1 class="reveal" data-delay="1">
+          몸의 움직임을<br><em>다시 배우는</em> 곳.
+        </h1>
+        <p class="lead hero__sub reveal" data-delay="2">
+          무게를 더하기 전에, 쓰지 않던 근육을 먼저 깨웁니다.
+          기구 필라테스·바디 PT·소그룹 요가를 한 공간에서, 내 몸에 맞는 강도로 시작하세요.
+        </p>
+        <div class="hero__cta reveal" data-delay="3">
+          <a class="btn btn--light" href="#trial">
+            1일 체험 예약 (15,000원)
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn--outline-light" href="#programs">프로그램 보기</a>
+        </div>
+        <div class="hero__stats reveal">
+          <div><strong>6</strong><span>수업 정원</span></div>
+          <div><strong>1,840</strong><span>누적 회원</span></div>
+          <div><strong>4.9</strong><span>네이버 평점</span></div>
+        </div>
+      </div>
+
+      <aside class="hero__float reveal" data-delay="2" aria-label="오늘 시간표 요약">
+        <p>Today · 오늘</p>
+        <strong>오늘 남은 수업 3개</strong>
+        <ul>
+          <li><span>18:30 기구 필라테스</span><span>2자리</span></li>
+          <li><span>19:30 바디 PT</span><span>1자리</span></li>
+          <li><span>20:30 소그룹 요가</span><span>3자리</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== 무브 스트립 ===================== -->
+  <div class="marquee">
+    <div class="container marquee__inner">
+      <span class="marquee__item">Reformer Pilates</span>
+      <span class="marquee__item">Body PT</span>
+      <span class="marquee__item">Small Group Yoga</span>
+      <span class="marquee__item">Posture Care</span>
+    </div>
+  </div>
+
+  <!-- ===================== 프로그램 ===================== -->
+  <section class="section" id="programs">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div class="reveal">
+          <p class="label">Programs</p>
+          <h2 style="margin-top:14px">내 몸에 맞는 수업을<br>골라서 시작하세요</h2>
+          <p class="lead" style="margin-top:14px">
+            모든 수업은 체형·통증 이력 상담 후 강도를 정합니다.
+            처음이라면 1일 체험으로 강사와 먼저 상담해 보세요.
+          </p>
+        </div>
+        <p class="tiny reveal" data-delay="1" style="max-width:250px">
+          수업은 예약제로 운영되며,<br>전날 18시까지 무료로 변경할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="tabs reveal" role="group" aria-label="프로그램 분류">
+        <button class="tab" data-filter="all" aria-pressed="true">전체</button>
+        <button class="tab" data-filter="reformer" aria-pressed="false">1:1 기구 필라테스</button>
+        <button class="tab" data-filter="pt" aria-pressed="false">바디 PT</button>
+        <button class="tab" data-filter="yoga" aria-pressed="false">소그룹 요가</button>
+      </div>
+
+      <div class="programs">
+        <article class="pcard reveal" data-cat="reformer">
+          <div class="pcard__head">
+            <span class="pcard__cat">Reformer · 1:1</span>
+            <span class="pcard__cap">정원 1명</span>
+          </div>
+          <h3>1:1 기구 필라테스</h3>
+          <p>리포머·캐딜락·체어를 활용해 척추 정렬과 코어를 잡습니다. 라운드숄더·골반 비대칭 교정에 가장 효과적인 구성입니다.</p>
+          <div class="pcard__meta">
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>50분</span>
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/></svg>1:1 전담</span>
+          </div>
+          <div class="pcard__foot">
+            <span class="pcard__price">480,000원<small>/ 10회</small></span>
+            <a class="pcard__go" href="#trial">예약 <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="pcard reveal" data-cat="pt" data-delay="1">
+          <div class="pcard__head">
+            <span class="pcard__cat">Body PT · 1:1</span>
+            <span class="pcard__cap">정원 1명</span>
+          </div>
+          <h3>바디 PT</h3>
+          <p>체지방 감량과 근력 향상을 함께 목표로 합니다. 인바디·식단 기록을 2주마다 점검하고 운동 강도를 조정합니다.</p>
+          <div class="pcard__meta">
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>50분</span>
+            <span><svg viewBox="0 0 24 24"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg>식단 피드백</span>
+          </div>
+          <div class="pcard__foot">
+            <span class="pcard__price">900,000원<small>/ 20회</small></span>
+            <a class="pcard__go" href="#trial">예약 <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="pcard reveal" data-cat="yoga" data-delay="2">
+          <div class="pcard__head">
+            <span class="pcard__cat">Yoga · Group</span>
+            <span class="pcard__cap">정원 6명</span>
+          </div>
+          <h3>소그룹 요가</h3>
+          <p>호흡과 이완에 집중하는 저강도 수업. 굳은 목·어깨를 풀고 수면의 질을 끌어올리고 싶은 분께 맞습니다.</p>
+          <div class="pcard__meta">
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60분</span>
+            <span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/></svg>6명</span>
+          </div>
+          <div class="pcard__foot">
+            <span class="pcard__price">120,000원<small>/ 월 8회</small></span>
+            <a class="pcard__go" href="#trial">예약 <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="pcard reveal" data-cat="reformer">
+          <div class="pcard__head">
+            <span class="pcard__cat">Reformer · Duet</span>
+            <span class="pcard__cap">정원 2명</span>
+          </div>
+          <h3>2인 기구 필라테스</h3>
+          <p>친구·배우자와 함께 듣는 2인 수업. 1:1보다 부담 없는 가격으로, 서로의 자세를 확인하며 진행합니다.</p>
+          <div class="pcard__meta">
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>50분</span>
+            <span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>2명</span>
+          </div>
+          <div class="pcard__foot">
+            <span class="pcard__price">300,000원<small>/ 10회</small></span>
+            <a class="pcard__go" href="#trial">예약 <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="pcard reveal" data-cat="pt" data-delay="1">
+          <div class="pcard__head">
+            <span class="pcard__cat">Body PT · Duet</span>
+            <span class="pcard__cap">정원 2명</span>
+          </div>
+          <h3>2인 바디 PT</h3>
+          <p>같은 시간에 함께 운동하는 2인 PT. 두 사람의 목표가 달라도 각자 다른 중량으로 진행합니다.</p>
+          <div class="pcard__meta">
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>50분</span>
+            <span><svg viewBox="0 0 24 24"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg>2명</span>
+          </div>
+          <div class="pcard__foot">
+            <span class="pcard__price">560,000원<small>/ 20회</small></span>
+            <a class="pcard__go" href="#trial">예약 <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="pcard reveal" data-cat="yoga" data-delay="2">
+          <div class="pcard__head">
+            <span class="pcard__cat">Yoga · Morning</span>
+            <span class="pcard__cap">정원 6명</span>
+          </div>
+          <h3>모닝 스트레칭 요가</h3>
+          <p>출근 전 40분, 굳은 몸을 깨우는 수업. 하루의 자세를 결정하는 흉추·고관절 움직임에 집중합니다.</p>
+          <div class="pcard__meta">
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>40분</span>
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M12 7v8M6 11h12M9 21l3-6 3 6"/></svg>07:00</span>
+          </div>
+          <div class="pcard__foot">
+            <span class="pcard__price">90,000원<small>/ 월 8회</small></span>
+            <a class="pcard__go" href="#trial">예약 <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <p class="filter-count" id="filterCount" aria-live="polite">전체 6개 프로그램을 보고 있습니다.</p>
+      <p class="tiny" style="margin-top:8px">※ 가격은 예시이며, 등록 기간·횟수에 따라 할인됩니다. 정확한 금액은 상담 시 안내드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 시간표 ===================== -->
+  <section class="section schedule" id="schedule">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div class="reveal">
+          <p class="label">Timetable</p>
+          <h2 style="margin-top:14px;color:#FBF8F0">요일별 수업 시간표</h2>
+          <p class="lead" style="margin-top:14px">요일을 눌러 수업과 잔여 자리를 확인하세요. 예약은 1일 전까지 가능합니다.</p>
+        </div>
+        <p class="tiny reveal" data-delay="1" style="max-width:250px;color:rgba(244,238,226,.62)">
+          일요일은 개인 레슨만 운영합니다.<br>공휴일 시간표는 공지로 안내드립니다.
+        </p>
+      </div>
+
+      <div class="day-tabs reveal" role="group" aria-label="요일 선택" id="dayTabs">
+        <button class="day-tab" data-day="mon" aria-pressed="true">월</button>
+        <button class="day-tab" data-day="tue" aria-pressed="false">화</button>
+        <button class="day-tab" data-day="wed" aria-pressed="false">수</button>
+        <button class="day-tab" data-day="thu" aria-pressed="false">목</button>
+        <button class="day-tab" data-day="fri" aria-pressed="false">금</button>
+        <button class="day-tab" data-day="sat" aria-pressed="false">토</button>
+        <button class="day-tab" data-day="sun" aria-pressed="false">일</button>
+      </div>
+
+      <div class="timetable reveal" id="timetable" aria-live="polite"></div>
+      <p class="schedule__note">잔여 자리는 실시간으로 바뀝니다. 표시된 자리가 없어도 대기 등록이 가능합니다.</p>
+      <div class="schedule__cta reveal">
+        <a class="btn btn--light" href="#trial">1일 체험 예약하기</a>
+        <a class="btn btn--outline-light" href="tel:0212345678">전화로 문의</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 공간 ===================== -->
+  <section class="section" id="studio">
+    <div class="container studio">
+      <div class="studio__art reveal">
+        <img src="assets/fitness-hero.jpg"
+             alt="모브 스튜디오 내부 — 오크 리포머가 놓인 밝은 스튜디오와 세이지 톤 벽면"
+             width="1200" height="800" loading="lazy" decoding="async">
+        <span class="studio__badge">33평 · 리포머 6대</span>
+      </div>
+      <div class="reveal" data-delay="1">
+        <p class="label">The Space</p>
+        <h2 style="margin:14px 0 16px">운동에만 집중되는<br>33평의 공간</h2>
+        <p class="lead">
+          자연광이 들어오는 창가에 리포머를 배치했습니다. 수업 사이 30분은 환기와 장비 소독 시간으로 비워 둡니다.
+          샤워실·탈의실·개인 사물함을 무료로 사용하실 수 있습니다.
+        </p>
+        <ul class="studio__list">
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>리포머 6대 · 캐딜락 1대 · 체어 2대</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>수업 간 30분 환기 · 장비 소독</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>샤워실 2실 · 탈의실 · 개인 사물함</li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>성수역 3번 출구 도보 4분 · 건물 주차 1시간</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 강사 ===================== -->
+  <section class="section bg-white" id="coaches">
+    <div class="container">
+      <div class="sec-head">
+        <p class="label reveal">Instructors</p>
+        <h2 class="reveal" data-delay="1" style="margin:14px 0">가르치는 사람</h2>
+        <p class="lead reveal" data-delay="2">국제 자격을 보유한 강사가 상담·수업·기록을 모두 담당합니다.</p>
+      </div>
+      <div class="coaches">
+        <article class="coach reveal">
+          <div class="coach__top">
+            <div class="coach__avatar" aria-hidden="true">JY</div>
+            <div>
+              <span class="coach__role">Head Coach</span>
+              <h3>정유나</h3>
+            </div>
+          </div>
+          <ul>
+            <li>STOTT PILATES 국제 인증 (Mat·Reformer)</li>
+            <li>前 재활병원 운동치료실 5년</li>
+            <li>척추·골반 교정 전문</li>
+          </ul>
+          <div class="coach__tags"><span>거북목</span><span>골반 비대칭</span><span>산후 회복</span></div>
+        </article>
+        <article class="coach reveal" data-delay="1">
+          <div class="coach__top">
+            <div class="coach__avatar" aria-hidden="true">HK</div>
+            <div>
+              <span class="coach__role">Body PT</span>
+              <h3>한강민</h3>
+            </div>
+          </div>
+          <ul>
+            <li>생활스포츠지도사 2급 · NSCA-CPT</li>
+            <li>체지방 감량 지도 400건</li>
+            <li>식단 코칭 병행</li>
+          </ul>
+          <div class="coach__tags"><span>다이어트</span><span>근력 향상</span><span>체형 교정</span></div>
+        </article>
+        <article class="coach reveal" data-delay="2">
+          <div class="coach__top">
+            <div class="coach__avatar" aria-hidden="true">SM</div>
+            <div>
+              <span class="coach__role">Yoga</span>
+              <h3>서민아</h3>
+            </div>
+          </div>
+          <ul>
+            <li>RYT 500 · 인도 리시케시 수련</li>
+            <li>하타·빈야사 지도 8년</li>
+            <li>호흡·이완 중심 수업</li>
+          </ul>
+          <div class="coach__tags"><span>수면</span><span>스트레스</span><span>유연성</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 후기 ===================== -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="sec-head">
+        <p class="label reveal">Reviews</p>
+        <h2 class="reveal" data-delay="1" style="margin:14px 0">다녀간 사람들의 기록</h2>
+      </div>
+      <div class="reviews">
+        <article class="review reveal">
+          <div class="review__stars" aria-label="별점 5점">
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+          </div>
+          <p>“오래 앉아 일해서 허리가 늘 아팠는데, 3개월 만에 아침에 일어나는 게 편해졌어요. 강사님이 매번 자세를 봐 주셔서 좋습니다.”</p>
+          <p class="review__who">30대 직장인 · 기구 필라테스 3개월</p>
+        </article>
+        <article class="review reveal" data-delay="1">
+          <div class="review__stars" aria-label="별점 5점">
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+          </div>
+          <p>“PT 20회 하면서 8kg 감량했어요. 무조건 굶으라고 하지 않고, 회식 있는 날도 어떻게 먹으면 되는지 알려 주셔서 오래 갈 수 있었습니다.”</p>
+          <p class="review__who">40대 자영업 · 바디 PT 5개월</p>
+        </article>
+        <article class="review reveal" data-delay="2">
+          <div class="review__stars" aria-label="별점 5점">
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg>
+          </div>
+          <p>“요가는 처음이었는데 6명이라 눈치가 안 보여요. 40분 수업인데 하루 컨디션이 확실히 달라집니다. 모닝반 강추해요.”</p>
+          <p class="review__who">20대 대학원생 · 모닝 요가 4개월</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section bg-white" id="faq">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div class="reveal">
+          <p class="label">FAQ</p>
+          <h2 style="margin-top:14px">자주 묻는 질문</h2>
+        </div>
+        <p class="tiny reveal" data-delay="1" style="max-width:270px">
+          더 궁금한 점은 전화(02-1234-5678) 또는<br>1일 체험 예약으로 문의해 주세요.
+        </p>
+      </div>
+
+      <div class="faq reveal">
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq1">
+            운동을 처음 해도 괜찮을까요?
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq1"><div><p>회원의 절반 이상이 처음 시작하신 분입니다. 1일 체험에서 체형과 통증 이력을 먼저 확인하고, 첫 4주는 기구 사용법과 호흡에 익숙해지는 것부터 진행합니다.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq2">
+            1일 체험은 어떻게 진행되나요?
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq2"><div><p>상담 10분, 수업 40분으로 총 50분입니다. 체험비는 15,000원이며, 수강 등록 시 첫 달 수강료에서 차감됩니다. 운동복과 실내화는 따로 없어도 되고, 양말만 챙겨 주세요.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq3">
+            주차할 수 있나요?
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq3"><div><p>건물 지하 주차장을 1시간 무료로 이용하실 수 있습니다. 데스크에서 차량 번호를 말씀해 주세요. 성수역 3번 출구에서 도보 4분이라 대중교통도 편합니다.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq4">
+            수업을 못 가면 어떻게 하나요?
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq4"><div><p>수업 전날 18시까지 앱·전화로 알려 주시면 횟수 차감 없이 일정을 변경할 수 있습니다. 당일 취소는 1회 차감되며, 월 2회까지 예외로 인정합니다.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq5">
+            남성도 등록할 수 있나요?
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq5"><div><p>물론입니다. 전체 회원의 약 35%가 남성이며, 바디 PT와 2인 수업은 남성 비율이 더 높습니다. 탈의실과 샤워실은 시간대를 나누어 사용합니다.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq6">
+            수강권 환불 규정은 어떻게 되나요?
+            <span class="icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faq6"><div><p>체육시설업 표준약관에 따라 진행합니다. 개시 전에는 전액, 개시 후에는 사용한 횟수와 기간을 공제한 뒤 환불합니다. 자세한 기준은 등록 시 서면으로 안내드립니다.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 1일 체험 예약 ===================== -->
+  <section class="section trial" id="trial">
+    <div class="container trial__grid">
+      <div>
+        <p class="label reveal">1-Day Trial</p>
+        <h2 class="reveal" data-delay="1" style="margin:16px 0 18px">먼저 하루,<br>직접 느껴보세요</h2>
+        <p class="lead reveal" data-delay="2">
+          상담 10분 + 수업 40분. 강사가 체형을 확인하고 어떤 수업이 맞는지 알려 드립니다.
+          체험 후 등록하지 않으셔도 부담 없습니다.
+        </p>
+        <ul class="trial__info reveal" data-delay="3">
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>평일 07:00 – 22:00 · 토 09:00 – 18:00</li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 1 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>서울 성동구 연무장길 00, 2층</li>
+          <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>mouv@mouvstudio.example · 영업일 1일 내 회신</li>
+        </ul>
+        <div class="trial__price reveal">
+          <strong>15,000원</strong>
+          <span>/ 1회 · 등록 시 수강료에서 차감</span>
+        </div>
+      </div>
+
+      <div class="form-card reveal" data-delay="1" id="formCard">
+        <div class="form-card__head">
+          <h3>1일 체험 예약</h3>
+          <p>희망 시간을 남겨 주시면 가능한 시간으로 확정해 드립니다.</p>
+        </div>
+
+        <form id="trialForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="name">이름 <span class="req">*</span></label>
+              <input id="name" name="name" type="text" placeholder="홍길동" autocomplete="name">
+              <span class="field__error">이름을 2자 이상 입력해 주세요.</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="phone">연락처 <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel">
+              <span class="field__error">연락처를 정확히 입력해 주세요.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="program">관심 프로그램</label>
+            <select id="program" name="program">
+              <option value="">상담 후 추천받을게요</option>
+              <option>1:1 기구 필라테스</option>
+              <option>2인 기구 필라테스</option>
+              <option>바디 PT</option>
+              <option>2인 바디 PT</option>
+              <option>소그룹 요가</option>
+              <option>모닝 스트레칭 요가</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="day">희망 요일</label>
+              <select id="day" name="day">
+                <option>가장 빠른 날짜</option>
+                <option>평일 오전 (07:00 – 12:00)</option>
+                <option>평일 오후 (12:00 – 18:00)</option>
+                <option>평일 저녁 (18:00 – 22:00)</option>
+                <option>토요일</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="level">운동 경험</label>
+              <select id="level" name="level">
+                <option>처음이에요</option>
+                <option>1년 미만</option>
+                <option>1 – 3년</option>
+                <option>3년 이상</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="memo">몸 상태 · 궁금한 점 (선택)</label>
+            <textarea id="memo" name="memo" placeholder="예) 오래 앉아 일해서 허리가 아픕니다. 저녁 7시 이후만 가능해요."></textarea>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="agree" name="agree">
+            <span>개인정보 수집·이용에 동의합니다. (필수)
+              <button type="button" data-modal-open="#policyModal">내용 보기</button>
+            </span>
+          </label>
+          <span class="field__error" id="agreeError" style="display:none;margin:-8px 0 12px">개인정보 수집·이용에 동의해 주세요.</span>
+
+          <button class="btn btn--primary btn--block" type="submit" id="submitBtn">
+            1일 체험 예약하기
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="form-note">예약 확정은 담당자가 연락드린 후에 완료됩니다.</p>
+        </form>
+
+        <div class="form-success" role="status">
+          <div class="form-success__icon">
+            <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+          </div>
+          <h3>체험 예약이 접수되었습니다</h3>
+          <p>가능한 시간을 확인해 1영업일 이내에 연락드립니다.<br>급하신 경우 02-1234-5678로 전화 주세요.</p>
+          <button class="btn btn--ghost" type="button" id="resetForm">다시 신청하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 푸터 ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="#top">
+          <span class="logo__mark" aria-hidden="true">M</span>
+          <span class="logo__text">
+            <span class="logo__ko">모브 스튜디오</span>
+            <span class="logo__en">MOUV STUDIO</span>
+          </span>
+        </a>
+        <p class="footer__desc">
+          기구 필라테스·바디 PT·소그룹 요가를 한 공간에서. 정원 6명 소수정예로
+          움직임의 기본부터 함께합니다.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Program</h4>
+        <ul>
+          <li><a href="#programs">1:1 기구 필라테스</a></li>
+          <li><a href="#programs">바디 PT</a></li>
+          <li><a href="#programs">소그룹 요가</a></li>
+          <li><a href="#schedule">시간표</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Hours</h4>
+        <div class="hours">
+          <div><strong>월 – 금</strong><span>07:00 – 22:00</span></div>
+          <div><strong>토요일</strong><span>09:00 – 18:00</span></div>
+          <div><strong>일요일</strong><span>개인 레슨만</span></div>
+          <div><strong>공휴일</strong><span>공지 안내</span></div>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:0212345678">02-1234-5678</a></li>
+          <li>서울 성동구 연무장길 00, 2층</li>
+          <li><a href="#trial">1일 체험 예약</a></li>
+          <li>카카오톡 @mouvstudio</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>
+        모브 스튜디오 · 대표 정유나 · 사업자등록번호 000-00-00000 · 체육시설업 신고 제0000호<br>
+        서울특별시 성동구 연무장길 00, 2층 · 대표전화 02-1234-5678
+      </p>
+      <div class="footer__links">
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#" data-modal-open="#policyModal">개인정보처리방침</a>
+        <span>© <span id="year">2026</span> MOUV STUDIO</span>
+      </div>
+    </div>
+    <p class="tiny" style="margin-top:13px;opacity:.75">
+      ※ 본 페이지는 판매용 랜딩페이지 템플릿의 예시이며, 실제 스튜디오가 아닙니다.
+      가격·인원·후기는 예시이므로 실제 운영 값으로 교체해 주세요.
+    </p>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 CTA -->
+<div class="mobile-cta">
+  <a class="btn btn--ghost" href="tel:0212345678">전화</a>
+  <a class="btn btn--primary" href="#trial">1일 체험 예약</a>
+</div>
+
+<!-- ===================== 개인정보 처리방침 모달 ===================== -->
+<div class="modal" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__panel" role="document">
+    <button class="modal__close" data-modal-close aria-label="닫기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h3 id="policyTitle">개인정보 수집·이용 동의</h3>
+    <div class="modal__body">
+      <h4>1. 수집하는 개인정보 항목</h4>
+      <p>이름, 휴대전화번호, 관심 프로그램, 희망 요일, 운동 경험, 문의 내용</p>
+      <h4>2. 수집·이용 목적</h4>
+      <p>체험 예약 접수, 일정 안내, 수업 추천 및 상담</p>
+      <h4>3. 보유 및 이용 기간</h4>
+      <p>체험 종료 후 6개월. 회원 등록 시 회원 관리 목적의 보유 기간이 적용됩니다.</p>
+      <h4>4. 동의를 거부할 권리</h4>
+      <p>동의를 거부하실 수 있으나, 이 경우 체험 예약이 제한됩니다.</p>
+      <ul>
+        <li>개인정보 보호책임자: 정유나 (02-1234-5678)</li>
+        <li>수집한 정보는 위 목적 외로 이용하거나 제3자에게 제공하지 않습니다.</li>
+      </ul>
+      <p class="tiny">※ 본 내용은 템플릿 예시이며, 실제 운영 시 개인정보보호법 기준에 맞게 검토해 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+/* =========================================================
+   06 · 모브 스튜디오 — 스크립트
+   - 모바일 메뉴 / 스크롤 헤더 / 등장 애니메이션
+   - 프로그램 필터 탭 / 요일별 시간표
+   - FAQ 아코디언 / 모달 / 체험 폼 검증 + 토스트
+   ========================================================= */
+(function () {
+  'use strict';
+
+  document.documentElement.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+
+  /* ---------- 1. 스크롤 헤더 ---------- */
+  var header = document.getElementById('header');
+  function onScroll() {
+    if (window.scrollY > 8) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 2. 모바일 메뉴 ---------- */
+  var burger = document.getElementById('burger');
+  var mobileNav = document.getElementById('mobileNav');
+  var body = document.body;
+
+  function setNav(open) {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    mobileNav.classList.toggle('is-open', open);
+    body.classList.toggle('body-nav-open', open);
+  }
+  burger.addEventListener('click', function () {
+    setNav(burger.getAttribute('aria-expanded') !== 'true');
+  });
+  mobileNav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setNav(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setNav(false);
+  });
+
+  /* ---------- 3. 등장 애니메이션 ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- 4. 프로그램 필터 ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.pcard'));
+  var filterCount = document.getElementById('filterCount');
+  var filterLabels = {
+    all: '전체',
+    reformer: '기구 필라테스',
+    pt: '바디 PT',
+    yoga: '소그룹 요가'
+  };
+
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var key = tab.getAttribute('data-filter');
+      document.querySelectorAll('.tab').forEach(function (t) {
+        t.setAttribute('aria-pressed', String(t === tab));
+      });
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = key === 'all' || card.getAttribute('data-cat') === key;
+        card.classList.toggle('is-hidden', !match);
+        if (match) shown += 1;
+      });
+      filterCount.textContent = filterLabels[key] + ' ' + shown + '개 프로그램을 보고 있습니다.';
+    });
+  });
+
+  /* ---------- 5. 요일별 시간표 ---------- */
+  var schedule = {
+    mon: [
+      { time: '07:00', name: '모닝 스트레칭 요가', teacher: '서민아 · 40분', left: 2 },
+      { time: '10:00', name: '1:1 기구 필라테스', teacher: '정유나 · 50분', left: 1 },
+      { time: '18:30', name: '1:1 기구 필라테스', teacher: '정유나 · 50분', left: 2 },
+      { time: '19:30', name: '바디 PT', teacher: '한강민 · 50분', left: 1 },
+      { time: '20:30', name: '소그룹 요가', teacher: '서민아 · 60분', left: 3 }
+    ],
+    tue: [
+      { time: '07:00', name: '모닝 스트레칭 요가', teacher: '서민아 · 40분', left: 4 },
+      { time: '09:30', name: '2인 기구 필라테스', teacher: '정유나 · 50분', left: 2 },
+      { time: '18:00', name: '바디 PT', teacher: '한강민 · 50분', left: 0 },
+      { time: '19:00', name: '소그룹 요가', teacher: '서민아 · 60분', left: 1 },
+      { time: '20:00', name: '1:1 기구 필라테스', teacher: '정유나 · 50분', left: 1 }
+    ],
+    wed: [
+      { time: '07:00', name: '모닝 스트레칭 요가', teacher: '서민아 · 40분', left: 3 },
+      { time: '10:30', name: '1:1 기구 필라테스', teacher: '정유나 · 50분', left: 1 },
+      { time: '18:30', name: '2인 바디 PT', teacher: '한강민 · 50분', left: 2 },
+      { time: '19:30', name: '1:1 기구 필라테스', teacher: '정유나 · 50분', left: 0 },
+      { time: '20:30', name: '소그룹 요가', teacher: '서민아 · 60분', left: 4 }
+    ],
+    thu: [
+      { time: '07:00', name: '모닝 스트레칭 요가', teacher: '서민아 · 40분', left: 2 },
+      { time: '11:00', name: '1:1 기구 필라테스', teacher: '정유나 · 50분', left: 2 },
+      { time: '18:00', name: '바디 PT', teacher: '한강민 · 50분', left: 1 },
+      { time: '19:00', name: '1:1 기구 필라테스', teacher: '정유나 · 50분', left: 1 },
+      { time: '20:00', name: '소그룹 요가', teacher: '서민아 · 60분', left: 2 }
+    ],
+    fri: [
+      { time: '07:00', name: '모닝 스트레칭 요가', teacher: '서민아 · 40분', left: 5 },
+      { time: '10:00', name: '2인 기구 필라테스', teacher: '정유나 · 50분', left: 2 },
+      { time: '18:30', name: '바디 PT', teacher: '한강민 · 50분', left: 0 },
+      { time: '19:30', name: '1:1 기구 필라테스', teacher: '정유나 · 50분', left: 1 },
+      { time: '20:30', name: '소그룹 요가', teacher: '서민아 · 60분', left: 3 }
+    ],
+    sat: [
+      { time: '09:00', name: '1:1 기구 필라테스', teacher: '정유나 · 50분', left: 1 },
+      { time: '10:00', name: '2인 기구 필라테스', teacher: '정유나 · 50분', left: 2 },
+      { time: '11:00', name: '소그룹 요가', teacher: '서민아 · 60분', left: 3 },
+      { time: '12:00', name: '바디 PT', teacher: '한강민 · 50분', left: 1 },
+      { time: '14:00', name: '1:1 기구 필라테스', teacher: '정유나 · 50분', left: 2 }
+    ],
+    sun: [
+      { time: '10:00', name: '1:1 기구 필라테스 (개인 레슨)', teacher: '정유나 · 50분', left: 2 },
+      { time: '11:30', name: '바디 PT (개인 레슨)', teacher: '한강민 · 50분', left: 2 },
+      { time: '14:00', name: '1:1 기구 필라테스 (개인 레슨)', teacher: '정유나 · 50분', left: 1 }
+    ]
+  };
+
+  var timetable = document.getElementById('timetable');
+
+  function renderDay(day) {
+    var rows = schedule[day] || [];
+    var html = '';
+    rows.forEach(function (row) {
+      var isFull = row.left === 0;
+      html += '<div class="slot">' +
+        '<span class="slot__time">' + row.time + '</span>' +
+        '<span class="slot__name">' + row.name + '<small>' + row.teacher + '</small></span>' +
+        '<span class="slot__left' + (isFull ? ' is-full' : '') + '">' +
+        (isFull ? '마감' : row.left + '자리') + '</span>' +
+        '</div>';
+    });
+    if (!rows.length) {
+      html = '<p class="schedule__note">해당 요일은 수업이 없습니다.</p>';
+    }
+    timetable.innerHTML = html;
+  }
+
+  var dayNames = { mon: '월요일', tue: '화요일', wed: '수요일', thu: '목요일', fri: '금요일', sat: '토요일', sun: '일요일' };
+
+  document.querySelectorAll('.day-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var day = tab.getAttribute('data-day');
+      document.querySelectorAll('.day-tab').forEach(function (t) {
+        t.setAttribute('aria-pressed', String(t === tab));
+      });
+      renderDay(day);
+      timetable.setAttribute('aria-label', dayNames[day] + ' 시간표');
+    });
+  });
+  renderDay('mon');
+  timetable.setAttribute('aria-label', '월요일 시간표');
+
+  /* ---------- 6. FAQ 아코디언 ---------- */
+  document.querySelectorAll('.faq__q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq__item');
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      item.classList.toggle('is-open', !open);
+    });
+  });
+
+  /* ---------- 7. 모달 ---------- */
+  var lastFocus = null;
+  function openModal(sel) {
+    var modal = document.querySelector(sel);
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    var focusTarget = modal.querySelector('button, [href], input, [tabindex]');
+    if (focusTarget) focusTarget.focus();
+  }
+  function closeModal(modal) {
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-modal-open]').forEach(function (trigger) {
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      openModal(trigger.getAttribute('data-modal-open'));
+    });
+  });
+  document.querySelectorAll('.modal').forEach(function (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-modal-close')) closeModal(modal);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var openModalEl = document.querySelector('.modal.is-open');
+    if (openModalEl) closeModal(openModalEl);
+  });
+
+  /* ---------- 8. 토스트 ---------- */
+  var toastWrap = document.getElementById('toastWrap');
+  function toast(message) {
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = '<svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg><span></span>';
+    el.querySelector('span').textContent = message;
+    toastWrap.appendChild(el);
+    setTimeout(function () {
+      el.classList.add('is-out');
+      setTimeout(function () { el.remove(); }, 320);
+    }, 3600);
+  }
+
+  /* ---------- 9. 연락처 자동 하이픈 ---------- */
+  var phoneInput = document.getElementById('phone');
+  phoneInput.addEventListener('input', function () {
+    var digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+    var out = digits;
+    if (digits.length > 3 && digits.length < 8) {
+      out = digits.slice(0, 3) + '-' + digits.slice(3);
+    } else if (digits.length >= 8) {
+      var mid = digits.length === 10 ? 3 : 4;
+      out = digits.slice(0, 3) + '-' + digits.slice(3, 3 + mid) + '-' + digits.slice(3 + mid);
+    }
+    phoneInput.value = out;
+  });
+
+  /* ---------- 10. 체험 폼 ---------- */
+  var form = document.getElementById('trialForm');
+  var formCard = document.getElementById('formCard');
+  var submitBtn = document.getElementById('submitBtn');
+  var agree = document.getElementById('agree');
+  var agreeError = document.getElementById('agreeError');
+
+  function setError(field, on) {
+    if (!field) return;
+    field.classList.toggle('is-invalid', on);
+    var input = field.querySelector('input, select, textarea');
+    if (input) input.setAttribute('aria-invalid', String(on));
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var nameField = document.getElementById('name').closest('.field');
+    var phoneField = document.getElementById('phone').closest('.field');
+    var nameOk = document.getElementById('name').value.trim().length >= 2;
+    var phoneOk = /^01[016789]-?\d{3,4}-?\d{4}$/.test(document.getElementById('phone').value.replace(/\s/g, ''));
+
+    setError(nameField, !nameOk);
+    setError(phoneField, !phoneOk);
+    agreeError.style.display = agree.checked ? 'none' : 'block';
+
+    if (!nameOk) { document.getElementById('name').focus(); return; }
+    if (!phoneOk) { document.getElementById('phone').focus(); return; }
+    if (!agree.checked) { toast('개인정보 수집·이용에 동의해 주세요.'); return; }
+
+    /* ↓ 실제 운영 시 이 부분을 백엔드 전송으로 교체하세요.
+       예) fetch('/api/trial', { method:'POST', body: new FormData(form) })
+    */
+    var originalLabel = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '전송 중…';
+
+    setTimeout(function () {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalLabel;
+      formCard.classList.add('is-done');
+      toast('체험 예약이 접수되었습니다. 곧 연락드릴게요.');
+      formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 900);
+  });
+
+  ['name', 'phone'].forEach(function (id) {
+    var input = document.getElementById(id);
+    input.addEventListener('input', function () {
+      setError(input.closest('.field'), false);
+    });
+  });
+  agree.addEventListener('change', function () {
+    agreeError.style.display = 'none';
+  });
+
+  document.getElementById('resetForm').addEventListener('click', function () {
+    form.reset();
+    formCard.classList.remove('is-done');
+    document.getElementById('name').focus();
+  });
+
+  /* ---------- 11. 연도 ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

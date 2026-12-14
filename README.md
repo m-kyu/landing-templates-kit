@@ -1,10 +1,10 @@
-# 업종별 랜딩페이지 템플릿 4종
+# 업종별 랜딩페이지 템플릿 9종
 
 빌드 도구 없이 바로 쓰는 반응형 랜딩페이지 템플릿 모음입니다.
 파일 하나에 HTML · CSS · JavaScript가 모두 들어 있어, 열어서 고치고 그대로 배포할 수 있습니다.
 
 **라이브 데모:** https://m-kyu.github.io/landing-templates-kit/  
-**다운로드:** 저장소 전체(HTML 4개 + `assets/` 사진 10컷)를 받아 폴더째 열면 됩니다
+**다운로드:** 저장소 전체(HTML 9개 + `assets/` 사진 19컷)를 받아 폴더째 열면 됩니다
 
 ```
 landing-templates/
@@ -13,14 +13,19 @@ landing-templates/
 ├─ 02-b2b-saas.html            ← B2B·스타트업·IT (플로우덱스)
 ├─ 03-academy-coaching.html    ← 학원·강의·1:1 코칭 (스택업 아카데미)
 ├─ 04-interior-local.html      ← 인테리어·시공·로컬 매장 (아틀리에 모노)
-├─ assets/                    ← 템플릿에 들어간 사진 10컷 (JPG, 가로 1200px)
-├─ previews/                  ← 템플릿별 전체 페이지 미리보기 이미지 (판매·상담용 JPG)
+├─ 05-law-tax.html             ← 법률·세무·노무 (법무·세무 파트너스 정론)
+├─ 06-fitness-pilates.html     ← 필라테스·PT·요가 (모브 스튜디오)
+├─ 07-stay-pension.html        ← 펜션·풀빌라·독채숙소 (스테이 윤슬)
+├─ 08-fnb-franchise.html       ← 식당·카페·프랜차이즈 창업 (온기 로스터스 & 키친)
+├─ 09-wedding-studio.html      ← 웨딩·스튜디오·스냅 (아르떼 스튜디오)
+├─ assets/                     ← 템플릿에 들어간 사진 19컷 (JPG, 가로 1200px)
+├─ previews/                   ← 템플릿별 전체 페이지 미리보기 9장 (판매·상담용 JPG)
 └─ README.md
 ```
 
 ## 1. 바로 열어보기
 
-`index.html`을 더블클릭하면 4개 템플릿 목록이 나옵니다. 각 카드를 누르면 해당 템플릿으로 이동합니다.
+`index.html`을 더블클릭하면 9개 템플릿 목록이 나옵니다. 상단의 분류 칩(상담·예약 / 제품·도입 / 모집·신청 / 포트폴리오)으로 원하는 유형만 골라 볼 수 있고, 각 카드를 누르면 해당 템플릿으로 이동합니다.
 (로컬에서 열어도 폰트·기능이 모두 동작합니다. 인터넷이 없으면 시스템 폰트로 대체됩니다.)
 
 ## 2. 브랜드에 맞게 바꾸기
@@ -31,13 +36,14 @@ landing-templates/
 ```css
 :root{
   --ink:#221F1B;        /* 기본 글자색 */
-  --champagne:#C0A16B;  /* 포인트 색 */
+  --champagne:#C0A16B;  /* 포인트 색 (템플릿마다 변수 이름이 다릅니다) */
   --ivory:#FAF6EF;      /* 배경색 */
   --font-body:'Pretendard Variable', ...;
 }
 ```
 
 변수만 바꿔도 버튼·카드·링크 색이 함께 바뀝니다.
+템플릿별 포인트 변수 이름은 05 `--forest`/`--brass`, 06 `--sage`/`--olive`, 07 `--slate`/`--wood`, 08 `--espresso`/`--terra`, 09 `--blush`/`--champagne`입니다.
 
 ### 회사명 · 연락처
 - 상호: `<a class="logo">` 안의 텍스트, `<title>`, `<meta name="description">`
@@ -60,23 +66,32 @@ landing-templates/
 | `interior-bedroom.jpg` | 04 포트폴리오 — 판교 신혼집 (주거) |
 | `interior-office.jpg` | 04 포트폴리오 — 광화문 오피스 라운지 (상업) |
 | `interior-bathroom.jpg` | 04 포트폴리오 — 연남동 화장실 (부분시공) |
+| `law-hero.jpg` | 05 법률 히어로 (상담실) |
+| `fitness-hero.jpg` | 06 필라테스 히어로 + 공간 섹션 |
+| `stay-hero.jpg` | 07 숙소 히어로 + 풀빌라 객실 |
+| `stay-room.jpg` | 07 소개 섹션 + 윤슬하우스 객실 |
+| `stay-spa.jpg` | 07 스파 스위트 객실 + 스파 섹션 |
+| `fnb-hero.jpg` | 08 F&B 히어로 + 브랜드 스토리 |
+| `wedding-hero.jpg` | 09 웨딩 히어로 + 갤러리 |
+| `wedding-bouquet.jpg` | 09 갤러리 (부케) |
+| `wedding-veil.jpg` | 09 갤러리 (베일) |
 
 마크업은 `<img>` + `object-fit:cover` 구조라, 비율이 다른 사진을 넣어도 프레임에 맞춰 잘립니다.
 
 ```html
-<!-- 예: 04 인테리어 히어로 -->
-<img class="feature__img" src="assets/interior-hero.jpg" alt="..." width="1200" height="1500">
+<!-- 예: 07 숙소 히어로 -->
+<img src="assets/stay-hero.jpg" alt="..." width="1200" height="800" loading="eager">
 ```
 
 ```html
-<!-- 예: 04 포트폴리오 카드 -->
-<img class="proj__img" src="assets/interior-living.jpg" alt="..." width="1200" height="900">
+<!-- 예: 09 갤러리 타일 -->
+<img src="assets/wedding-bouquet.jpg" alt="..." width="1200" height="1500" loading="lazy">
 ```
 
-01 클리닉은 아치 프레임 안쪽 `.arch__img`, 02는 `.workspace__shot img`, 03은 `.studio__shot img`입니다.
+01 클리닉은 아치 프레임 안쪽 `.arch__img`, 02는 `.workspace__shot img`, 03은 `.studio__shot img`, 05는 `.frame__img`, 06은 `.studio__art img`, 07은 `.intro__art img`, 08은 `.story__art img`, 09는 `.gtile img`입니다.
 사진을 빼고 원래의 CSS 그라디언트 자리로 돌리려면 해당 `<img>`만 지우면 됩니다.
 
-`assets/`의 사진은 AI로 생성한 이미지라 별도 라이선스 없이 상업적으로 사용할 수 있습니다.
+`assets/`의 사진은 AI로 생성한 이미지라 별도 라이선스 없이 상업적으로 사용할 수 있습니다(인물·상표 없음).
 실제 시공 사진·매장 사진으로 바꾸는 편이 전환에는 더 유리합니다.
 
 ## 3. 폼을 실제로 접수되게 만들기
@@ -123,7 +138,7 @@ fetch('/api/reservation', {
 - [ ] 폼 전송 연결 (또는 폼 제거)
 - [ ] 개인정보 수집·이용 문구를 실제 정책에 맞게 수정
 - [ ] 파비콘 추가 (`<link rel="icon" ...>`)
-- [ ] 사진 교체 후 최적화(가로 1200px·1장당 300KB 이하 권장. 현재 `assets/`는 10장 합계 약 1.4MB)
+- [ ] 사진 교체 후 최적화(가로 1200px·1장당 300KB 이하 권장. 현재 `assets/`는 19장 합계 약 3MB)
 
 ## 5. 템플릿별 구성
 
@@ -133,15 +148,20 @@ fetch('/api/reservation', {
 | `02-b2b-saas.html` | B2B·스타트업·IT | 대시보드 목업 · 기능 · 도입 효과 · 요금제 · 후기 · 데모 신청 | 월/연 요금 토글, 제품 소개 모달, 데모 폼 |
 | `03-academy-coaching.html` | 학원·강의·코칭 | 모집 카운트다운 · 과정 3종 · 주차별 커리큘럼 · 결과물 · 강사 · 상담 폼 | 다음 기수 자동 계산 카운트다운, 잔여석 게이지, 커리큘럼 아코디언 |
 | `04-interior-local.html` | 인테리어·시공·로컬 | 대표 프로젝트 · 포트폴리오 필터 · 서비스 · 4단계 견적 프로세스 · 견적 폼 | 분류 필터, 평수·공간별 예상 공사비 계산기 |
+| `05-law-tax.html` | 법률·세무·노무 | 업무분야 4종 · 대표사례 · 구성원 · 진행 절차 · FAQ · 비밀 상담 폼 | 상담 방식 선택, 대표사례 카드, 아코디언, 비밀 상담 폼 검증 |
+| `06-fitness-pilates.html` | 필라테스·PT·요가 | 히어로 · 프로그램 6종 · 요일별 시간표 · 공간 · 강사 · 후기 · 1일 체험 | 프로그램 필터 탭, 요일별 시간표 전환, 체험 예약 폼 |
+| `07-stay-pension.html` | 펜션·풀빌라·독채 | 히어로 · 예약 바 · 객실 4종 · 스파 · 주변 여행 · 이용 안내 · FAQ | 객실 필터, 체크인/아웃 → 박 수·예상 요금 계산, 예약 바→폼 자동 입력 |
+| `08-fnb-franchise.html` | 식당·카페·프랜차이즈 | 브랜드 스토리 · 시그니처 메뉴 · 창업 지원 · 창업비 계산기 · 가맹 절차 · 매장 | 메뉴 필터, 평수·형태·지역별 창업비 계산기, 계산 결과→상담 폼 연동 |
+| `09-wedding-studio.html` | 웨딩·스튜디오·스냅 | 히어로 · 소개 · 패키지 3종 · 갤러리 · 진행 과정 · 후기 · FAQ · 견적 폼 | 패키지 선택 → 요약 바·견적 폼 금액 동기화, 예식일 요약 |
 
 ## 6. 참고 사항
 
 - `previews/` 폴더의 JPG는 각 템플릿 전체 화면을 캡처한 이미지입니다. 크몽·숨고·인스타그램 등에
   판매용 샘플 이미지로 바로 올릴 수 있습니다(가로 1200px).
-
-- 모든 템플릿의 인물·회사·수치·후기는 **예시**입니다. 실제 사용 시 반드시 교체하세요.
-- 병원 템플릿은 의료광고 관련 법령(사전심의 등)을, 학원 템플릿은 학원법상 광고 기준을 확인한 뒤 사용하세요.
-- 폰트: [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL), [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) (OFL) — 무료 상업 이용 가능.
+- 모든 템플릿의 인물·회사·수치·후기·금액은 **예시**입니다. 실제 사용 시 반드시 교체하세요.
+- 병원 템플릿은 의료광고 관련 법령(사전심의 등)을, 학원은 학원법상 광고 기준을,
+  법률·세무는 변호사법·세무사법 광고 기준을, 프랜차이즈는 가맹사업법(정보공개서)을 확인한 뒤 사용하세요.
+- 폰트: [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL), [Noto Serif KR](https://fonts.google.com/noto/specimen/Noto+Serif+KR), [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond), [Fraunces](https://fonts.google.com/specimen/Fraunces), [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) — 모두 무료 상업 이용 가능.
 - 아이콘은 모두 인라인 SVG로 직접 그려 별도 라이선스가 없습니다.
 - `assets/` 사진은 AI 생성 이미지입니다(인물·상표 없음). 자유롭게 쓰거나 실제 촬영본으로 교체하세요.
 
@@ -160,7 +180,5 @@ admin-kit/
 바로 열어보기: `admin-kit/admin.html` (데모 모드) · 설치 안내: `admin-kit/SETUP-GUIDE.md`
 
 ---
-문의: 템플릿을 판매·수정할 때 이 README를 함께 전달하면 구매자가 바로 사용할 수 있습니다.
 
----
 문의: 템플릿을 판매·수정할 때 이 README를 함께 전달하면 구매자가 바로 사용할 수 있습니다.
