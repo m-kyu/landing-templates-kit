@@ -793,7 +793,12 @@ select.status{
       <div class="field">
         <label for="sheetUrl">Apps Script 웹앱 URL</label>
         <input type="url" id="sheetUrl" placeholder="https://script.google.com/macros/s/.../exec">
-        <small>비워 두면 브라우저 저장(localStorage)만 사용합니다. URL을 넣으면 의뢰 접수 시 함께 전송됩니다.</small>
+        <small>기본 값이 미리 들어 있습니다. 다른 시트로 바꿀 때만 새 주소를 넣으세요.</small>
+      </div>
+      <div class="field">
+        <label for="sheetKey">관리자 키</label>
+        <input type="text" id="sheetKey" placeholder="관리자 키" autocomplete="off">
+        <small>Code.gs 의 ADMIN_KEY 와 같은 값이어야 시트의 의뢰를 읽고 상태를 저장할 수 있습니다.</small>
       </div>
       <div class="setrow" style="margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:0">
         <div class="setrow__txt">
@@ -825,6 +830,8 @@ select.status{
   var ORDERS_KEY = 'pickle_store_orders';
   var ORDERS_SEED = 'pickle_master_orders_seeded';
   var SCRIPT_KEY = 'pickle_apps_script_url';
+  var DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5EqS8k3ER4Rm1DozZk2BiSw8pOsMbLMoP2rP8VLadFxVtOhlrJCozmbLdAD3Vq8l_KA/exec';
+  var DEFAULT_ADMIN_KEY = 'stk_6cb430578f2d2';
   var SOUND_KEY = 'pickle_master_notify_sound';
   var DESK_KEY = 'pickle_master_notify_desktop';
 
@@ -887,6 +894,139 @@ select.status{
   }
   function writeJSON(key, value) {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  /* =========================================================
+     구글 시트 연동 (Apps Script doGet / list·updateStatus)
+     ========================================================= */
+  function scriptUrl() {
+    var v = '';
+    try { v = localStorage.getItem(SCRIPT_KEY) || ''; } catch (e) {}
+    return v || DEFAULT_APPS_SCRIPT_URL;
+  }
+  function adminKey() {
+    var v = '';
+    try { v = localStorage.getItem('pickle_admin_key') || ''; } catch (e) {}
+    return v || DEFAULT_ADMIN_KEY;
+  }
+
+  var jsonpSeq = 0;
+  function jsonp(params, done) {
+    var url = scriptUrl();
+    if (!url) { if (done) done(null); return; }
+    var name = '__sheetCb' + (++jsonpSeq) + '_' + Date.now().toString(36);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 12000);
+    function finish(data) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(data);
+    }
+    window[name] = finish;
+    var q = [];
+    for (var k in params) {
+      if (!Object.prototype.hasOwnProperty.call(params, k)) continue;
+      if (params[k] === undefined || params[k] === null) continue;
+      q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+    }
+    script.src = url + (url.indexOf('?') === -1 ? '?' : '&') + q.join('&') + '&callback=' + name;
+    script.onerror = function () { finish(null); };
+    document.body.appendChild(script);
+  }
+
+  function parseDetails(text) {
+    var out = {};
+    String(text || '').split('\n').forEach(function (line) {
+      var i = line.indexOf(':');
+      if (i <= 0) return;
+      var k = line.slice(0, i).trim();
+      var v = line.slice(i + 1).trim();
+      if (k && v) out[k] = v;
+    });
+    return out;
+  }
+
+  var REMOTE_ORDERS = [];
+  var remoteOrderInfo = { tried: false, ok: false, count: 0, error: '' };
+
+  function remoteOrder(it) {
+    var no = (String(it.template || '').match(/^\d{2}/) || [''])[0];
+    return {
+      id: 'sheet-' + it.receiptId,
+      receipt: it.receiptId,
+      createdAt: String(it.createdAt || '').replace(' ', 'T'),
+      name: it.name,
+      company: it.name,
+      phone: it.phone,
+      email: it.email,
+      template: no,
+      templateName: it.category || '',
+      package: '',
+      packageName: it.budget || it.category || '',
+      domain: '',
+      domainName: '',
+      message: it.memo || '',
+      status: it.status || '신규문의',
+      memo: it.adminMemo || '',
+      source: it.source || '',
+      sample: false,
+      remote: true
+    };
+  }
+
+  function mergeOrders() {
+    var local = loadOrders();
+    if (!REMOTE_ORDERS.length) return local;
+    var seen = {};
+    REMOTE_ORDERS.forEach(function (o) { seen[o.receipt] = 1; });
+    return REMOTE_ORDERS.concat(local.filter(function (o) { return !seen[o.receipt]; }));
+  }
+
+  function loadRemoteOrders(cb) {
+    if (!scriptUrl()) {
+      remoteOrderInfo = { tried: true, ok: false, count: 0, error: '주소 없음' };
+      if (cb) cb();
+      return;
+    }
+    jsonp({ action: 'list', key: adminKey(), type: '주문' }, function (res) {
+      remoteOrderInfo.tried = true;
+      if (!res || !res.ok) {
+        remoteOrderInfo.ok = false;
+        remoteOrderInfo.error = (res && res.error) ? res.error : '연결 실패';
+        if (cb) cb();
+        return;
+      }
+      var before = {};
+      ORDERS.forEach(function (o) { before[o.receipt] = 1; });
+      REMOTE_ORDERS = (res.items || []).map(remoteOrder);
+      remoteOrderInfo.ok = true;
+      remoteOrderInfo.error = '';
+      remoteOrderInfo.count = REMOTE_ORDERS.length;
+      ORDERS = mergeOrders();
+      renderOrders();
+      renderKpis();
+      var fresh = REMOTE_ORDERS.filter(function (o) { return !before[o.receipt]; })[0];
+      if (fresh && remoteOrderInfo.tried && !document.hidden) {
+        toast('구글 시트에서 새 의뢰를 불러왔습니다 · ' + (fresh.company || fresh.name));
+      }
+      if (cb) cb();
+    });
+  }
+
+  function pushOrderStatus(receipt, status, memo) {
+    if (!receipt) return;
+    var params = { action: 'updateStatus', key: adminKey(), receiptId: receipt };
+    if (status) params.status = status;
+    if (memo !== undefined && memo !== null) params.memo = memo;
+    jsonp(params, function (res) {
+      if (!res || !res.ok) {
+        toast('시트 저장 실패: ' + ((res && res.error) ? res.error : '연결을 확인해 주세요.'));
+      }
+    });
   }
 
   /* =========================================================
@@ -1302,9 +1442,7 @@ select.status{
         '<small>' + esc(t.niche) + '</small>' +
         '<a href="' + t.slug + '-admin.html" target="_blank" rel="noopener">어드민</a></div>';
     }).join('');
-    var url = '';
-    try { url = localStorage.getItem(SCRIPT_KEY) || ''; } catch (e) {}
-    $('#scriptUrl').value = url;
+    $('#scriptUrl').value = scriptUrl();
     syncNotifyUI();
   }
 
@@ -1430,6 +1568,7 @@ select.status{
     o.packageName = PKG_NAMES[o.package];
     o.memo = $('#oMemo').value.trim();
     writeJSON(ORDERS_KEY, ORDERS);
+    if (o.remote) pushOrderStatus(o.receipt, o.status, o.memo);
     closeModal('order');
     renderOrders();
     toast('의뢰 내용을 저장했습니다.');
@@ -1597,11 +1736,13 @@ select.status{
     var sel = e.target.closest('[data-order-status]');
     if (!sel) return;
     var id = sel.getAttribute('data-order-status');
+    var target = null;
     ORDERS = ORDERS.map(function (o) {
-      if (o.id === id) o.status = sel.value;
+      if (o.id === id) { o.status = sel.value; target = o; }
       return o;
     });
     writeJSON(ORDERS_KEY, ORDERS);
+    if (target && target.remote) pushOrderStatus(target.receipt, target.status, undefined);
     renderOrders();
     toast('의뢰 상태를 ' + sel.value + '(으)로 바꿨습니다.');
   });
@@ -1659,16 +1800,25 @@ select.status{
   $('#saveSettings').addEventListener('click', function () {
     if (saveScriptUrl($('#sheetUrl').value)) {
       $('#scriptUrl').value = $('#sheetUrl').value.trim();
+      var k = $('#sheetKey') ? $('#sheetKey').value.trim() : '';
+      try {
+        if (k) localStorage.setItem('pickle_admin_key', k);
+        else localStorage.removeItem('pickle_admin_key');
+      } catch (e) {}
       closeModal('settings');
+      loadRemoteOrders(function () {
+        toast(remoteOrderInfo.ok
+          ? '구글 시트 의뢰 ' + remoteOrderInfo.count + '건을 불러왔습니다.'
+          : '시트 연결 실패: ' + remoteOrderInfo.error);
+      });
     }
   });
   $('#saveScript').addEventListener('click', function () {
     if (saveScriptUrl($('#scriptUrl').value)) $('#sheetUrl').value = $('#scriptUrl').value.trim();
   });
   function openSettings() {
-    var v = '';
-    try { v = localStorage.getItem(SCRIPT_KEY) || ''; } catch (e) {}
-    $('#sheetUrl').value = v;
+    $('#sheetUrl').value = scriptUrl();
+    if ($('#sheetKey')) $('#sheetKey').value = adminKey();
     syncNotifyUI();
     openModal('settings');
     setTimeout(function () { $('#sheetUrl').focus(); }, 80);
@@ -1695,6 +1845,13 @@ select.status{
     renderKpis();
     switchTab('delivered');
     startOrderWatcher();
+    loadRemoteOrders(function () {
+      if (!remoteOrderInfo.ok) toast('구글 시트 의뢰를 불러오지 못했습니다. [연동 설정]을 확인해 주세요.');
+    });
+    setInterval(function () {
+      if (!sessionStorage.getItem(AUTH_KEY)) return;
+      loadRemoteOrders();
+    }, 30000);
   }
 
   function logout() {

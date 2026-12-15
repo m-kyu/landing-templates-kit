@@ -78,6 +78,14 @@ var BASIC_KEYS = [
   '업무 이메일', 'phone', 'name', 'email', 'tel', 'agree'
 ];
 
+/* payload 최상위로 오는 시스템 키 (상세내역에서 제외) */
+var SYSTEM_KEYS = [
+  'type', 'kind', 'template', 'templateName', 'brand', 'receipt', 'receiptId',
+  'source', 'memo', 'message', 'note', 'content', 'inquiry', 'details',
+  'category', 'service', 'subject', 'budget', 'price', 'company', 'createdAt',
+  'context', 'fields', 'package', 'packageName', 'domain', 'domainName'
+];
+
 
 /* =============================================================================
  *  1. 웹앱 진입점
@@ -443,7 +451,8 @@ function detailFields_(data) {
   // 최상위에 흩어져 있는 상세 항목도 받아 줍니다 (fields 없이 보내는 페이지 대비)
   for (var key in data) {
     if (!Object.prototype.hasOwnProperty.call(data, key)) continue;
-    if (key === 'fields' || key === 'context') continue;
+    if (SYSTEM_KEYS.indexOf(key) !== -1) continue;
+    if (BASIC_KEYS.indexOf(key) !== -1) continue;
     var val = data[key];
     if (val === null || val === undefined || typeof val === 'object') continue;
     var s = String(val).trim();

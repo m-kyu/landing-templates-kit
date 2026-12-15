@@ -947,6 +947,8 @@ img{max-width:100%;display:block}
 
   var ORDER_KEY = 'pickle_store_orders';
   var SCRIPT_KEY = 'pickle_apps_script_url';
+  /* 기본 연동 주소 — 방문자 브라우저에 설정이 없어도 이 주소로 주문이 전송됩니다. */
+  var DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5EqS8k3ER4Rm1DozZk2BiSw8pOsMbLMoP2rP8VLadFxVtOhlrJCozmbLdAD3Vq8l_KA/exec';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -1215,6 +1217,7 @@ img{max-width:100%;display:block}
   function sendToAppsScript(payload) {
     var url = '';
     try { url = localStorage.getItem(SCRIPT_KEY) || ''; } catch (e) { url = ''; }
+    if (!url) url = DEFAULT_APPS_SCRIPT_URL;
     if (!url || !/^https?:\/\//.test(url)) return;
     try {
       fetch(url, {
@@ -1273,6 +1276,11 @@ img{max-width:100%;display:block}
       category: order.templateName + ' / ' + order.packageName,
       memo: order.message,
       receipt: order.receipt,
+      template: order.template,
+      templateName: order.templateName,
+      packageName: order.packageName,
+      domain: order.domain,
+      domainName: order.domainName,
       source: 'store.html'
     });
 

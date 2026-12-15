@@ -1539,6 +1539,10 @@ window.PICKLE_LEAD = {
   'use strict';
   var CFG = window.PICKLE_LEAD;
   if (!CFG) return;
+  /* ---------- 구글 시트 연동 기본값 ----------
+     방문자·관리자 브라우저에 설정이 없어도 아래 주소로 바로 접수·조회됩니다.
+     다른 시트로 바꾸려면  [연동 설정] 에서 URL/관리자 키를 넣으면 그 값이 우선합니다. */
+  var DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5EqS8k3ER4Rm1DozZk2BiSw8pOsMbLMoP2rP8VLadFxVtOhlrJCozmbLdAD3Vq8l_KA/exec';
 
   var modal = document.getElementById('leadModal');
   var form = document.getElementById(CFG.formId);
@@ -1850,8 +1854,10 @@ window.PICKLE_LEAD = {
   function sendToEndpoint(lead) {
     var url = '';
     try { url = localStorage.getItem('pickle_apps_script_url') || ''; } catch (err) {}
+    if (!url) url = DEFAULT_APPS_SCRIPT_URL;
     if (!url) return;
     var payload = {
+      type: 'consult',
       template: lead.template, brand: lead.brand, receipt: lead.receipt, createdAt: lead.createdAt,
       name: lead.name, phone: lead.phone, email: lead.email, company: lead.company,
       fields: lead.fields, memo: lead.memo, context: lead.context

@@ -429,7 +429,12 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 4%,transparent)}
     <div class="field">
       <label for="sheetUrl">Google Apps Script 웹앱 URL</label>
       <input id="sheetUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
-      <p class="hint">비워 두면 브라우저 저장(localStorage)만 사용합니다. URL을 넣으면 팝업에서 접수될 때마다 함께 전송됩니다.</p>
+      <p class="hint">기본 값이 미리 들어 있습니다. 다른 시트로 바꿀 때만 새 주소를 넣으세요.</p>
+    </div>
+    <div class="field">
+      <label for="sheetKey">관리자 키</label>
+      <input id="sheetKey" type="text" placeholder="관리자 키" autocomplete="off">
+      <p class="hint">Code.gs 의 ADMIN_KEY 와 같은 값이어야 시트 목록을 읽고 상태를 저장할 수 있습니다.</p>
     </div>
     <ol>
       <li><code>admin-kit/Code.gs</code>를 구글 시트에 붙여 넣고 웹앱으로 배포합니다.</li>
@@ -467,6 +472,126 @@ window.ADMIN_DATA = {"num": "07", "slug": "stay-pension", "brand": "스테이 �
   var audioCtx = null;
   var firstSync = true;
   var detailId = null;
+
+  /* =========================================================
+     구글 시트 연동 (Apps Script doGet / list·updateStatus)
+     ========================================================= */
+  var DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5EqS8k3ER4Rm1DozZk2BiSw8pOsMbLMoP2rP8VLadFxVtOhlrJCozmbLdAD3Vq8l_KA/exec';
+  var DEFAULT_ADMIN_KEY = 'stk_6cb430578f2d2';
+
+  function scriptUrl() {
+    var v = '';
+    try { v = localStorage.getItem('pickle_apps_script_url') || ''; } catch (e) {}
+    return v || DEFAULT_APPS_SCRIPT_URL;
+  }
+  function adminKey() {
+    var v = '';
+    try { v = localStorage.getItem('pickle_admin_key') || ''; } catch (e) {}
+    return v || DEFAULT_ADMIN_KEY;
+  }
+
+  var jsonpSeq = 0;
+  function jsonp(params, done) {
+    var url = scriptUrl();
+    if (!url) { if (done) done(null); return; }
+    var name = '__sheetCb' + (++jsonpSeq) + '_' + Date.now().toString(36);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(null); }, 12000);
+    function finish(data) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (done) done(data);
+    }
+    window[name] = finish;
+    var q = [];
+    for (var k in params) {
+      if (!Object.prototype.hasOwnProperty.call(params, k)) continue;
+      if (params[k] === undefined || params[k] === null) continue;
+      q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+    }
+    script.src = url + (url.indexOf('?') === -1 ? '?' : '&') + q.join('&') + '&callback=' + name;
+    script.onerror = function () { finish(null); };
+    document.body.appendChild(script);
+  }
+
+  function parseDetails(text) {
+    var out = {};
+    String(text || '').split('\n').forEach(function (line) {
+      var i = line.indexOf(':');
+      if (i <= 0) return;
+      var k = line.slice(0, i).trim();
+      var v = line.slice(i + 1).trim();
+      if (k && v) out[k] = v;
+    });
+    return out;
+  }
+
+  function remoteLead(it) {
+    var fields = parseDetails(it.details);
+    if (it.category) fields['문의유형'] = it.category;
+    if (it.budget) fields['금액'] = it.budget;
+    return {
+      id: 'sheet-' + it.receiptId,
+      receipt: it.receiptId,
+      createdAt: String(it.createdAt || '').replace(' ', 'T'),
+      name: it.name, phone: it.phone, email: it.email, company: '',
+      status: it.status || '신규접수',
+      memo: it.adminMemo || '',
+      template: it.template || D.template,
+      brand: D.brand,
+      source: '구글시트 · ' + (it.source || ''),
+      fields: fields,
+      context: [],
+      raw: {},
+      remote: true
+    };
+  }
+
+  var REMOTE = [];
+  var remoteInfo = { tried: false, ok: false, count: 0, error: '' };
+
+  function mergeLocal() {
+    var local = readStore();
+    if (!REMOTE.length) return local;
+    var seen = {};
+    REMOTE.forEach(function (l) { seen[l.receipt] = 1; });
+    return REMOTE.concat(local.filter(function (l) { return !seen[l.receipt]; }));
+  }
+
+  function loadRemote(cb) {
+    if (!scriptUrl()) { remoteInfo = { tried: true, ok: false, count: 0, error: '주소 없음' }; if (cb) cb(); return; }
+    jsonp({ action: 'list', key: adminKey(), template: D.num }, function (res) {
+      remoteInfo.tried = true;
+      if (!res || !res.ok) {
+        remoteInfo.ok = false;
+        remoteInfo.error = (res && res.error) ? res.error : '연결 실패';
+        if (cb) cb();
+        return;
+      }
+      remoteInfo.ok = true;
+      remoteInfo.error = '';
+      REMOTE = (res.items || []).map(remoteLead);
+      remoteInfo.count = REMOTE.length;
+      if (cb) cb();
+    });
+  }
+
+  function pushStatus(receipt, status, memo) {
+    if (!receipt) return;
+    var params = { action: 'updateStatus', key: adminKey(), receiptId: receipt };
+    if (status) params.status = status;
+    if (memo !== undefined && memo !== null) params.memo = memo;
+    jsonp(params, function (res) {
+      if (!res || !res.ok) {
+        toast('시트 저장 실패: ' + ((res && res.error) ? res.error : '연결을 확인해 주세요.'));
+      }
+    });
+  }
+
 
   function qs(s, r) { return (r || document).querySelector(s); }
   function qsa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -681,7 +806,7 @@ window.ADMIN_DATA = {"num": "07", "slug": "stay-pension", "brand": "스테이 �
 
   /* ---------- 동기화 ---------- */
   function sync(notify) {
-    var list = readStore();
+    var list = mergeLocal();
     var newOnes = [];
     if (!firstSync && notify) {
       list.forEach(function (l) { if (!known[l.id]) newOnes.push(l); });
@@ -755,6 +880,7 @@ window.ADMIN_DATA = {"num": "07", "slug": "stay-pension", "brand": "스테이 �
     lead.status = qs('#detailStatus').value;
     lead.memo = qs('#detailMemo').value.trim();
     writeStore(LEADS);
+    if (lead.remote) pushStatus(lead.receipt, lead.status, lead.memo);
     closeModal('detail');
     render();
     toast('저장했습니다.');
@@ -818,6 +944,13 @@ window.ADMIN_DATA = {"num": "07", "slug": "stay-pension", "brand": "스테이 �
     loadNotify();
     sync(false);
     setTimeout(function () { sync(true); }, 800);
+    loadRemote(function () {
+      sync(false);
+      if (!remoteInfo.ok) toast('구글 시트 목록을 불러오지 못했습니다. [연동 설정]을 확인해 주세요.');
+    });
+    setInterval(function () {
+      if (!qs('#appView').hidden) loadRemote(function () { sync(true); });
+    }, 30000);
   }
   function logout() {
     try { sessionStorage.removeItem(AUTH_KEY); } catch (e) {}
@@ -880,13 +1013,16 @@ window.ADMIN_DATA = {"num": "07", "slug": "stay-pension", "brand": "스테이 �
     var sel = e.target.closest('[data-status]');
     if (!sel) return;
     var id = sel.getAttribute('data-status');
+    var target = null;
     LEADS.forEach(function (l) {
       if (l.id === id) {
         l.status = sel.value;
         sel.className = 'status ' + (ST_CLASS[l.status] || 'st-new');
+        target = l;
       }
     });
     writeStore(LEADS);
+    if (target && target.remote) pushStatus(target.receipt, target.status, undefined);
     render();
     toast('상태를 ' + sel.value + '(으)로 바꿨습니다.');
   });
@@ -905,17 +1041,23 @@ window.ADMIN_DATA = {"num": "07", "slug": "stay-pension", "brand": "스테이 �
   qs('#saveSettings').addEventListener('click', function () {
     var v = qs('#sheetUrl').value.trim();
     if (v && !/^https?:\/\//.test(v)) { toast('http:// 또는 https:// 로 시작하는 주소를 넣어 주세요.'); return; }
+    var k = qs('#sheetKey') ? qs('#sheetKey').value.trim() : '';
     try {
       if (v) localStorage.setItem('pickle_apps_script_url', v);
       else localStorage.removeItem('pickle_apps_script_url');
+      if (k) localStorage.setItem('pickle_admin_key', k);
+      else localStorage.removeItem('pickle_admin_key');
     } catch (e) {}
     closeModal('settings');
-    toast(v ? '연동 주소를 저장했습니다.' : '연동 주소를 지웠습니다.');
+    toast('연동 설정을 저장했습니다.');
+    loadRemote(function () {
+      sync(false);
+      toast(remoteInfo.ok ? '구글 시트 ' + remoteInfo.count + '건을 불러왔습니다.' : '시트 연결 실패: ' + remoteInfo.error);
+    });
   });
   function openSettings() {
-    var v = '';
-    try { v = localStorage.getItem('pickle_apps_script_url') || ''; } catch (e) {}
-    qs('#sheetUrl').value = v;
+    qs('#sheetUrl').value = scriptUrl();
+    if (qs('#sheetKey')) qs('#sheetKey').value = adminKey();
     qs('#settingsModal').classList.add('is-open');
     qs('#settingsModal').setAttribute('aria-hidden', 'false');
     setTimeout(function () { qs('#sheetUrl').focus(); }, 60);
