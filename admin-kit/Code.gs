@@ -1,27 +1,31 @@
 /**
  * =============================================================================
- *  상담 접수 자동화 API  ·  Google Apps Script (V8)
+ *  상담 접수 · 주문 자동화 API  ·  Google Apps Script (V8)
  * -----------------------------------------------------------------------------
- *  doPost : 랜딩페이지 상담신청  ->  구글시트 저장 + 텔레그램 즉시 알림
- *  doGet  : admin.html 관리자 대시보드 (목록 조회 / 상태·메모 변경)
+ *  doPost : 랜딩페이지 상담신청 / 판매 프론트 주문
+ *           ->  구글시트 저장 + 텔레그램 즉시 알림
+ *  doGet  : 어드민 화면 (목록 조회 / 상태·메모 변경)
  *
  *  설치 순서 (자세한 설명은 SETUP-GUIDE.md)
  *   ① 아래 CONFIG 값 채우기 (ADMIN_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID)
  *   ② 편집기에서 setup() 한 번 실행  ->  시트/헤더 자동 생성
  *   ③ 배포 > 새 배포 > 웹앱 > 액세스: 모든 사용자 > URL 복사
- *   ④ 그 URL 을 admin.html [설정] 과 랜딩페이지 fetch 주소에 넣기
+ *   ④ 그 URL 을 어드민 [연동 설정] 과 랜딩페이지 상수에 넣기
  *
- *  버전: 1.0.0
+ *  버전: 1.1.0
+ *   - 1.1.0 : 세부 선택값(상세내역) · 주문 항목 · 템플릿 구분 컬럼 추가,
+ *             고객 브라우저가 만든 접수번호를 그대로 사용, 상태값 통합
  * =============================================================================
  */
 
 var CONFIG = {
   /* ── 시트 ─────────────────────────────────────────────────────────────── */
   SHEET_NAME: '상담접수',
-  SPREADSHEET_ID: '',            // 비워두면 이 스크립트가 연결된 시트 사용 (권장)
+  // 시트에 붙은(컨테이너 바인딩) 스크립트면 비워 두세요. 독립 스크립트면 시트 ID 를 넣습니다.
+  SPREADSHEET_ID: '',
 
   /* ── 보안 ─────────────────────────────────────────────────────────────── */
-  // admin.html [설정]의 "관리자 키"와 반드시 같은 값. 배포 전에 꼭 바꾸세요.
+  // 어드민 화면 [연동 설정]의 "관리자 키"와 반드시 같은 값. 배포 전에 꼭 바꾸세요.
   ADMIN_KEY: 'change-this-admin-key',
 
   /* ── 텔레그램 ─────────────────────────────────────────────────────────── */
@@ -29,27 +33,50 @@ var CONFIG = {
   TELEGRAM_BOT_TOKEN: 'PUT_YOUR_BOT_TOKEN_HERE',
   // 알림 받을 chat_id (예: 123456789, 또는 -1001234567890)
   TELEGRAM_CHAT_ID: 'PUT_YOUR_CHAT_ID_HERE',
-  // 관리자 화면 주소(선택). 넣으면 텔레그램 메시지에 "관리자 화면 열기" 링크가 붙습니다.
+  // 어드민 화면 주소(선택). 넣으면 텔레그램 메시지에 "관리자 화면 열기" 링크가 붙습니다.
   ADMIN_URL: '',
 
   /* ── 동작 ─────────────────────────────────────────────────────────────── */
   TIMEZONE: 'Asia/Seoul',
-  MAX_ITEMS: 500,               // 관리자 화면으로 내려줄 최대 건수
+  MAX_ITEMS: 500,               // 어드민 화면으로 내려줄 최대 건수
   SEND_TELEGRAM: true
 };
 
+/* 시트 컬럼 (1.1.0). 이 순서를 바꾸면 아래 COL 도 같이 바꿔야 합니다. */
 var SHEET_HEADERS = [
-  '접수번호', '접수시간', '이름', '연락처', '문의유형', '예산',
-  '문의내용', '상태', '메모', '유입경로', '수정시간'
+  '접수번호', '접수시간', '구분', '템플릿', '이름', '연락처', '이메일',
+  '문의유형', '예산', '문의내용', '상세내역', '상태', '메모', '유입경로', '수정시간'
 ];
 
 var COL = {
-  ID: 1, CREATED: 2, NAME: 3, PHONE: 4, CATEGORY: 5, BUDGET: 6,
-  MEMO: 7, STATUS: 8, ADMIN_MEMO: 9, SOURCE: 10, UPDATED: 11
+  ID: 1, CREATED: 2, TYPE: 3, TEMPLATE: 4, NAME: 5, PHONE: 6, EMAIL: 7,
+  CATEGORY: 8, BUDGET: 9, MEMO: 10, DETAILS: 11, STATUS: 12, ADMIN_MEMO: 13,
+  SOURCE: 14, UPDATED: 15
 };
 
+/* 상담(랜딩 9종) 상태값 */
 var STATUSES = ['신규접수', '연락완료', '예약확정', '보류'];
+/* 주문(판매 프론트) 상태값 */
+var ORDER_STATUSES = ['신규문의', '견적발송', '제작중', '납품완료'];
+/* 어드민이 보낼 수 있는 전체 상태값 */
+var ALL_STATUSES = STATUSES.concat(ORDER_STATUSES);
+
 var STATUS_NEW = '신규접수';
+var STATUS_NEW_ORDER = '신규문의';
+
+/* 상세 선택값 중 "문의유형" 으로 올릴 라벨 키워드 (앞에 있는 것이 우선) */
+var CATEGORY_HINTS = [
+  '관심 시술', '관심 과정', '관심 프로그램', '상담 분야', '공간 유형',
+  '희망 매장 형태', '객실', '패키지', '상담 항목', '문의 유형'
+];
+/* "예산" 으로 올릴 라벨 키워드 */
+var BUDGET_HINTS = ['예산대', '예산', '예상 평수', '평수', '하객 규모', '인원'];
+
+/* 개인정보 기본 항목 (상세내역에서 제외) */
+var BASIC_KEYS = [
+  '이름', '성함', '연락처', '휴대폰', '이메일', '회사명', '회사', '담당자 이름',
+  '업무 이메일', 'phone', 'name', 'email', 'tel', 'agree'
+];
 
 
 /* =============================================================================
@@ -57,72 +84,15 @@ var STATUS_NEW = '신규접수';
  * ===========================================================================*/
 
 /**
- * 상담 신청 접수 (랜딩페이지 -> POST)
+ * 접수 (랜딩페이지·판매 프론트 -> POST)
  * body 는 JSON, x-www-form-urlencoded, 일반 폼 전송 모두 허용합니다.
  */
 function doPost(e) {
   try {
     var data = parsePayload_(e);
-
-    var name = pick_(data, ['name', '이름', '성함', 'username', 'contactName']);
-    var phoneRaw = pick_(data, ['phone', 'tel', 'telephone', 'mobile', 'phoneNumber', '연락처', '휴대폰', '연락처번호']);
-    var category = pick_(data, ['category', 'service', 'subject', '문의유형', '관심서비스', '상담유형']);
-    var budget = pick_(data, ['budget', '예산', 'price', '예산범위']);
-    var memo = pick_(data, ['memo', 'message', 'note', 'content', 'inquiry', 'details', '문의내용', '상담내용']);
-    var source = pick_(data, ['source', 'utm_source', 'page', 'landing', '유입경로']);
-
-    if (!name) {
-      return jsonOut_({ ok: false, error: '이름을 입력해 주세요.' });
-    }
-    var phone = normalizePhone_(phoneRaw);
-    if (!phone || countDigits_(phone) < 8) {
-      return jsonOut_({ ok: false, error: '연락처를 정확히 입력해 주세요.' });
-    }
-    if (name.length > 60) name = name.slice(0, 60);
-    if (phone.length > 30) phone = phone.slice(0, 30);
-    if (category.length > 60) category = category.slice(0, 60);
-    if (budget.length > 60) budget = budget.slice(0, 60);
-    if (memo.length > 2000) memo = memo.slice(0, 2000);
-    if (source.length > 300) source = source.slice(0, 300);
-
-    var lock = LockService.getScriptLock();
-    lock.waitLock(30000); // 동시 신청이 겹쳐도 접수번호가 중복되지 않게
-    var receiptId, createdAt, row;
-    try {
-      var sheet = getSheet_();
-      var now = new Date();
-      createdAt = formatDateTime_(now);
-      receiptId = nextReceiptId_(sheet, now);
-
-      row = [
-        receiptId, createdAt, name, phone, category || '일반상담', budget,
-        memo, STATUS_NEW, '', source, createdAt
-      ];
-
-      var targetRow = sheet.getLastRow() + 1;
-      var range = sheet.getRange(targetRow, 1, 1, SHEET_HEADERS.length);
-      range.setNumberFormat('@'); // 날짜/전화번호가 숫자로 바뀌지 않게 텍스트로 저장
-      range.setValues([row]);
-    } finally {
-      lock.releaseLock();
-    }
-
-    var notice = null;
-    if (CONFIG.SEND_TELEGRAM) {
-      notice = sendTelegram_(buildTelegramMessage_({
-        receiptId: receiptId, createdAt: createdAt, name: name, phone: phone,
-        category: category || '일반상담', budget: budget, memo: memo, source: source
-      }));
-    }
-
-    return jsonOut_({
-      ok: true,
-      receiptId: receiptId,
-      status: STATUS_NEW,
-      createdAt: createdAt,
-      message: '상담 신청이 접수되었습니다. 빠르게 연락드리겠습니다.',
-      telegram: notice && notice.sent ? 'sent' : 'skipped'
-    });
+    var kind = pick_(data, ['type', 'kind']);
+    if (kind === 'order') return handleOrder_(data);
+    return handleConsult_(data);
   } catch (err) {
     console.error('doPost error: ' + (err && err.stack ? err.stack : err));
     return jsonOut_({
@@ -133,12 +103,165 @@ function doPost(e) {
   }
 }
 
+/** 랜딩페이지 상담 접수 */
+function handleConsult_(data) {
+  var name = pick_(data, ['name', '이름', '성함', 'username', 'contactName']);
+  var phoneRaw = pick_(data, ['phone', 'tel', 'telephone', 'mobile', 'phoneNumber', '연락처', '휴대폰', '연락처번호']);
+  var email = pick_(data, ['email', '이메일', 'mail', '업무 이메일']);
+  var category = pick_(data, ['category', 'service', 'subject', '문의유형', '관심서비스', '상담유형']);
+  var budget = pick_(data, ['budget', '예산', 'price', '예산범위']);
+  var memo = pick_(data, ['memo', 'message', 'note', 'content', 'inquiry', 'details', '문의내용', '상담내용']);
+  var source = pick_(data, ['source', 'utm_source', 'page', 'landing', '유입경로']);
+  var template = pick_(data, ['template', 'templateName', '템플릿']);
+  var company = pick_(data, ['company', '회사명', '회사']);
+
+  var checked = checkRequired_(name, phoneRaw);
+  if (!checked.ok) return jsonOut_({ ok: false, error: checked.error });
+
+  var fields = detailFields_(data);
+  if (!category) category = matchHint_(fields, CATEGORY_HINTS);
+  if (!budget) budget = matchHint_(fields, BUDGET_HINTS);
+  if (!memo) memo = pick_(data, ['궁금한 점', '요청 사항', '문의 내용']);
+  if (!email && fields['업무 이메일']) email = fields['업무 이메일'];
+
+  return saveLead_({
+    type: '상담',
+    template: template,
+    name: checked.name,
+    phone: checked.phone,
+    email: email,
+    category: category || '일반상담',
+    budget: budget,
+    memo: memo,
+    source: source || (template ? '랜딩페이지 · ' + template : '랜딩페이지'),
+    status: STATUS_NEW,
+    details: buildDetails_(fields, { '회사명': company }),
+    clientReceipt: pick_(data, ['receipt', 'receiptId', '접수번호'])
+  });
+}
+
+/** 판매 프론트(store.html) 주문 접수 */
+function handleOrder_(data) {
+  var name = pick_(data, ['name', '이름', '성함', 'contactName']);
+  var phoneRaw = pick_(data, ['phone', 'tel', 'mobile', '연락처']);
+  var email = pick_(data, ['email', '이메일']);
+  var memo = pick_(data, ['memo', 'message', '문의내용']);
+  var source = pick_(data, ['source', '유입경로']);
+  var templateName = pick_(data, ['templateName']);
+  var templateNo = pick_(data, ['template']);
+  var packageName = pick_(data, ['packageName']);
+  var domain = pick_(data, ['domainName']);
+  var domainChoice = pick_(data, ['domain']);
+
+  var checked = checkRequired_(name, phoneRaw);
+  if (!checked.ok) return jsonOut_({ ok: false, error: checked.error });
+
+  var extras = {};
+  if (packageName) extras['패키지'] = packageName;
+  if (domain) extras['희망 도메인'] = domain;
+  if (domainChoice === 'has' && domain) extras['도메인 상태'] = '보유';
+  if (domainChoice === 'none') extras['도메인 상태'] = '미보유 (구매 상담)';
+
+  var fields = detailFields_(data);
+  var category = templateName ? templateName : '템플릿 미정';
+  if (packageName) category += ' / ' + packageName;
+
+  return saveLead_({
+    type: '주문',
+    template: templateNo,
+    name: checked.name,
+    phone: checked.phone,
+    email: email,
+    category: category,
+    budget: packageName,
+    memo: memo,
+    source: source || 'store.html',
+    status: STATUS_NEW_ORDER,
+    details: buildDetails_(fields, extras),
+    clientReceipt: pick_(data, ['receipt', 'receiptId', '접수번호'])
+  });
+}
+
+/** 검증 */
+function checkRequired_(name, phoneRaw) {
+  if (!name) return { ok: false, error: '이름을 입력해 주세요.' };
+  var phone = normalizePhone_(phoneRaw);
+  if (!phone || countDigits_(phone) < 8) {
+    return { ok: false, error: '연락처를 정확히 입력해 주세요.' };
+  }
+  if (name.length > 60) name = name.slice(0, 60);
+  if (phone.length > 30) phone = phone.slice(0, 30);
+  return { ok: true, name: name, phone: phone };
+}
+
+/** 공통 저장 + 알림 */
+function saveLead_(lead) {
+  var email = lead.email || '';
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) email = '';
+
+  var category = lead.category || (lead.type === '주문' ? '일반주문' : '일반상담');
+  var budget = lead.budget || '';
+  var memo = lead.memo || '';
+  var source = lead.source || '';
+  var details = lead.details || '';
+  var template = lead.template || '';
+
+  if (category.length > 60) category = category.slice(0, 60);
+  if (budget.length > 60) budget = budget.slice(0, 60);
+  if (memo.length > 2000) memo = memo.slice(0, 2000);
+  if (source.length > 300) source = source.slice(0, 300);
+  if (details.length > 4000) details = details.slice(0, 4000);
+  if (template.length > 60) template = template.slice(0, 60);
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000); // 동시 신청이 겹쳐도 접수번호가 중복되지 않게
+  var receiptId, createdAt;
+  try {
+    var sheet = getSheet_();
+    var now = new Date();
+    createdAt = formatDateTime_(now);
+    receiptId = uniqueReceipt_(sheet, lead.clientReceipt, now);
+
+    var row = [
+      receiptId, createdAt, lead.type || '상담', template,
+      lead.name, lead.phone, email, category, budget,
+      memo, details, lead.status || STATUS_NEW, '', source, createdAt
+    ];
+
+    var targetRow = sheet.getLastRow() + 1;
+    var range = sheet.getRange(targetRow, 1, 1, SHEET_HEADERS.length);
+    range.setNumberFormat('@'); // 날짜/전화번호가 숫자로 바뀌지 않게 텍스트로 저장
+    range.setValues([row]);
+  } finally {
+    lock.releaseLock();
+  }
+
+  var notice = null;
+  if (CONFIG.SEND_TELEGRAM) {
+    notice = sendTelegram_(buildTelegramMessage_({
+      receiptId: receiptId, createdAt: createdAt, name: lead.name, phone: lead.phone,
+      category: category, budget: budget, memo: memo, source: source, details: details
+    }));
+  }
+
+  return jsonOut_({
+    ok: true,
+    receiptId: receiptId,
+    status: lead.status || STATUS_NEW,
+    createdAt: createdAt,
+    message: lead.type === '주문'
+      ? '의뢰가 접수되었습니다. 순차적으로 연락드리겠습니다.'
+      : '상담 신청이 접수되었습니다. 빠르게 연락드리겠습니다.',
+    telegram: notice && notice.sent ? 'sent' : 'skipped'
+  });
+}
+
 /**
- * 관리자 대시보드 API (GET)
+ * 어드민 API (GET)
  *   ?action=ping                        연결 확인
- *   ?action=list&key=ADMIN_KEY          전체 목록
+ *   ?action=list&key=ADMIN_KEY          목록 (template, type, since 로 거르기 가능)
  *   ?action=updateStatus&key=ADMIN_KEY&receiptId=..&status=..&memo=..
- *   &callback=fn  을 붙이면 JSONP 로 응답 (CORS 가 막히는 환경용)
+ *   &callback=fn  을 붙이면 JSONP 로 응답 (CORS 가 막히는 정적 페이지용)
  */
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -151,7 +274,7 @@ function doGet(e) {
   try {
     if (!action) {
       return jsonOut_({
-        ok: true, service: 'consult-admin-api', version: '1.0.0',
+        ok: true, service: 'consult-admin-api', version: '1.1.0',
         time: formatDateTime_(new Date()),
         message: '정상 동작 중입니다. action=list 로 목록을 조회하세요.'
       }, callback);
@@ -172,11 +295,12 @@ function doGet(e) {
     }
 
     if (action === 'list') {
-      var items = listItems_();
+      var items = listItems_(p);
       return jsonOut_({
         ok: true, items: items, count: items.length,
         time: formatDateTime_(new Date()),
         statuses: STATUSES,
+        orderStatuses: ORDER_STATUSES,
         notice: adminKeyNotice_()
       }, callback);
     }
@@ -198,34 +322,46 @@ function doGet(e) {
 
 
 /* =============================================================================
- *  2. 관리자 API 구현
+ *  2. 어드민 API 구현
  * ===========================================================================*/
 
-function listItems_() {
+function listItems_(p) {
   var sheet = getSheet_();
   var lastRow = sheet.getLastRow();
   if (lastRow < 2) return [];
+
+  var wantTemplate = String(p.template || '').trim();
+  var wantType = String(p.type || '').trim();
 
   var values = sheet.getRange(2, 1, lastRow - 1, SHEET_HEADERS.length).getValues();
   var items = [];
   for (var i = 0; i < values.length; i++) {
     var r = values[i];
-    var id = String(r[COL.ID - 1] === null ? '' : r[COL.ID - 1]).trim();
+    var id = cellText_(r[COL.ID - 1]);
     if (!id) continue;
-    items.push({
+
+    var item = {
       row: i + 2,
       receiptId: id,
       createdAt: cellText_(r[COL.CREATED - 1]),
+      type: cellText_(r[COL.TYPE - 1]),
+      template: cellText_(r[COL.TEMPLATE - 1]),
       name: cellText_(r[COL.NAME - 1]),
       phone: cellText_(r[COL.PHONE - 1]),
+      email: cellText_(r[COL.EMAIL - 1]),
       category: cellText_(r[COL.CATEGORY - 1]),
       budget: cellText_(r[COL.BUDGET - 1]),
       memo: cellText_(r[COL.MEMO - 1]),
+      details: cellText_(r[COL.DETAILS - 1]),
       status: cellText_(r[COL.STATUS - 1]) || STATUS_NEW,
       adminMemo: cellText_(r[COL.ADMIN_MEMO - 1]),
       source: cellText_(r[COL.SOURCE - 1]),
       updatedAt: cellText_(r[COL.UPDATED - 1])
-    });
+    };
+
+    if (wantTemplate && item.template.indexOf(wantTemplate) === -1) continue;
+    if (wantType && item.type !== wantType) continue;
+    items.push(item);
   }
   items.reverse(); // 최신 접수가 위로
   return items.slice(0, CONFIG.MAX_ITEMS);
@@ -237,8 +373,8 @@ function updateStatus_(p) {
   var hasMemo = Object.prototype.hasOwnProperty.call(p, 'memo');
 
   if (!receiptId) return { ok: false, error: 'receiptId 가 필요합니다.' };
-  if (status && STATUSES.indexOf(status) === -1) {
-    return { ok: false, error: '허용되지 않은 상태입니다: ' + status + ' (가능: ' + STATUSES.join(', ') + ')' };
+  if (status && ALL_STATUSES.indexOf(status) === -1) {
+    return { ok: false, error: '허용되지 않은 상태입니다: ' + status + ' (가능: ' + ALL_STATUSES.join(', ') + ')' };
   }
 
   var sheet = getSheet_();
@@ -269,7 +405,7 @@ function updateStatus_(p) {
 
 function adminKeyNotice_() {
   if (CONFIG.ADMIN_KEY === 'change-this-admin-key') {
-    return '관리자 키가 기본값입니다. Code.gs 의 ADMIN_KEY 와 admin.html 설정의 키를 같은 새 값으로 바꾸세요.';
+    return '관리자 키가 기본값입니다. Code.gs 의 ADMIN_KEY 와 어드민 화면 설정의 키를 같은 새 값으로 바꾸세요.';
   }
   return '';
 }
@@ -286,7 +422,81 @@ function checkKey_(p) {
 
 
 /* =============================================================================
- *  3. 시트 처리
+ *  3. 상세 선택값 처리
+ * ===========================================================================*/
+
+/** fields 객체(라벨: 값)를 평평한 맵으로 */
+function detailFields_(data) {
+  var out = {};
+  var raw = data.fields;
+  if (raw && typeof raw === 'object') {
+    for (var k in raw) {
+      if (!Object.prototype.hasOwnProperty.call(raw, k)) continue;
+      var v = raw[k];
+      if (v === null || v === undefined) continue;
+      if (typeof v === 'object') continue;
+      var text = String(v).trim();
+      if (!text || text === 'undefined' || text === 'null' || text === '선택 안 함') continue;
+      out[String(k).trim()] = text;
+    }
+  }
+  // 최상위에 흩어져 있는 상세 항목도 받아 줍니다 (fields 없이 보내는 페이지 대비)
+  for (var key in data) {
+    if (!Object.prototype.hasOwnProperty.call(data, key)) continue;
+    if (key === 'fields' || key === 'context') continue;
+    var val = data[key];
+    if (val === null || val === undefined || typeof val === 'object') continue;
+    var s = String(val).trim();
+    if (!s) continue;
+    if (out[key]) continue;
+    out[key] = s;
+  }
+  return out;
+}
+
+/** 힌트 키워드에 맞는 값을 하나 골라 줍니다 */
+function matchHint_(fields, hints) {
+  for (var i = 0; i < hints.length; i++) {
+    var hint = hints[i];
+    for (var key in fields) {
+      if (!Object.prototype.hasOwnProperty.call(fields, key)) continue;
+      if (key.indexOf(hint) !== -1 && fields[key]) return fields[key];
+    }
+  }
+  return '';
+}
+
+/** 상세내역 문자열 ("라벨: 값" 줄바꿈) */
+function buildDetails_(fields, extras) {
+  var lines = [];
+  var used = {};
+
+  function push(label, value) {
+    if (!label || value === null || value === undefined) return;
+    var v = String(value).trim();
+    if (!v) return;
+    lines.push(label + ': ' + v);
+    used[label] = true;
+  }
+
+  // 상세 항목 먼저 (기본 인적사항은 제외)
+  for (var key in fields) {
+    if (!Object.prototype.hasOwnProperty.call(fields, key)) continue;
+    if (BASIC_KEYS.indexOf(key) !== -1) continue;
+    push(key, fields[key]);
+  }
+  if (extras) {
+    for (var e in extras) {
+      if (!Object.prototype.hasOwnProperty.call(extras, e)) continue;
+      push(e, extras[e]);
+    }
+  }
+  return lines.join('\n');
+}
+
+
+/* =============================================================================
+ *  4. 시트 처리
  * ===========================================================================*/
 
 function getSpreadsheet_() {
@@ -301,6 +511,7 @@ function getSheet_() {
   var sheet = ss.getSheetByName(CONFIG.SHEET_NAME);
   if (!sheet) return setupSheet_(ss);
   if (sheet.getLastRow() === 0) writeHeader_(sheet);
+  else ensureHeader_(sheet);
   return sheet;
 }
 
@@ -308,6 +519,16 @@ function setupSheet_(ss) {
   var sheet = ss.insertSheet(CONFIG.SHEET_NAME);
   writeHeader_(sheet);
   return sheet;
+}
+
+/** 헤더가 예전 버전이면 새 헤더로 맞춰 줍니다 (데이터 없는 새 시트 기준) */
+function ensureHeader_(sheet) {
+  var current = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getValues()[0];
+  var same = true;
+  for (var i = 0; i < SHEET_HEADERS.length; i++) {
+    if (cellText_(current[i]) !== SHEET_HEADERS[i]) { same = false; break; }
+  }
+  if (!same) writeHeader_(sheet);
 }
 
 function writeHeader_(sheet) {
@@ -321,21 +542,18 @@ function writeHeader_(sheet) {
   sheet.setFrozenRows(1);
   sheet.setRowHeight(1, 34);
 
-  var widths = [150, 150, 90, 130, 120, 100, 320, 90, 220, 130, 150];
+  var widths = [160, 150, 70, 150, 90, 130, 190, 190, 130, 300, 300, 90, 200, 130, 150];
   for (var i = 0; i < widths.length; i++) sheet.setColumnWidth(i + 1, widths[i]);
-  sheet.getRange(1, 7, Math.max(sheet.getMaxRows() - 1, 1), 1).setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
+  sheet.getRange(1, COL.MEMO, Math.max(sheet.getMaxRows() - 1, 1), 2).setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
 }
 
 /**
- * 접수번호: REQ-YYYYMMDD-NNNN
- * 그날의 최대 순번 + 1 로 만들고, 이미 쓰인 번호면 건너뜁니다. (undefined 불가)
+ * 접수번호: 고객 브라우저가 만든 번호(REQ-…/ORD-…)를 그대로 쓰고,
+ * 없거나 이미 쓰였으면 REQ-YYYYMMDD-NNNN 으로 새로 만듭니다.
  */
-function nextReceiptId_(sheet, now) {
-  var stamp = Utilities.formatDate(now, CONFIG.TIMEZONE, 'yyyyMMdd');
-  var prefix = 'REQ-' + stamp + '-';
-  var lastRow = sheet.getLastRow();
-
+function uniqueReceipt_(sheet, clientReceipt, now) {
   var used = {};
+  var lastRow = sheet.getLastRow();
   if (lastRow > 1) {
     var ids = sheet.getRange(2, COL.ID, lastRow - 1, 1).getValues();
     for (var i = 0; i < ids.length; i++) {
@@ -344,6 +562,11 @@ function nextReceiptId_(sheet, now) {
     }
   }
 
+  var given = String(clientReceipt || '').trim().toUpperCase();
+  if (/^[A-Z]{2,5}-\d{8}-[A-Z0-9]{2,8}$/.test(given) && !used[given]) return given;
+
+  var stamp = Utilities.formatDate(now, CONFIG.TIMEZONE, 'yyyyMMdd');
+  var prefix = 'REQ-' + stamp + '-';
   var seq = 1;
   for (var id in used) {
     if (id.indexOf(prefix) === 0) {
@@ -367,22 +590,23 @@ function pad_(n, width) {
 
 
 /* =============================================================================
- *  4. 텔레그램 알림
+ *  5. 텔레그램 알림
  * ===========================================================================*/
 
 function buildTelegramMessage_(d) {
   var lines = [];
-  lines.push('🔔 <b>새 상담 신청이 접수되었습니다</b>');
+  lines.push('🔔 <b>새 접수가 도착했습니다</b>');
   lines.push('────────────────────');
   lines.push('🧾 접수번호  <code>' + esc_(d.receiptId) + '</code>');
   lines.push('👤 이름      ' + esc_(d.name));
   lines.push('📞 연락처    ' + esc_(d.phone));
   lines.push('🗂 문의유형  ' + esc_(d.category || '일반상담'));
-  if (d.budget && d.budget !== '-') lines.push('💰 예산      ' + esc_(d.budget));
+  if (d.budget && d.budget !== '-') lines.push('💰 금액      ' + esc_(d.budget));
   if (d.memo) lines.push('📝 문의내용  ' + esc_(truncate_(d.memo, 300)));
+  if (d.details) lines.push('📋 상세내역  ' + esc_(truncate_(d.details, 400)));
   if (d.source) lines.push('📍 유입경로  ' + esc_(truncate_(d.source, 80)));
   lines.push('🕒 접수시간  ' + esc_(d.createdAt) + ' (KST)');
-  if (CONFIG.ADMIN_URL) lines.push('🔗 <a href="' + esc_(CONFIG.ADMIN_URL) + '">관리자 화면 열기</a>');
+  if (CONFIG.ADMIN_URL) lines.push('🔗 <a href="' + esc_(CONFIG.ADMIN_URL) + '">어드민 열기</a>');
   return lines.join('\n');
 }
 
@@ -450,7 +674,7 @@ function isRealChatId_(chatId) {
 
 
 /* =============================================================================
- *  5. 유틸리티
+ *  6. 유틸리티
  * ===========================================================================*/
 
 function jsonOut_(obj, callback) {
@@ -543,7 +767,7 @@ function esc_(s) {
 
 
 /* =============================================================================
- *  6. 설치·테스트용 함수 (편집기에서 직접 실행)
+ *  7. 설치·테스트용 함수 (편집기에서 직접 실행)
  * ===========================================================================*/
 
 /** 시트/헤더를 준비하고 현재 설정 상태를 로그로 보여줍니다. */
@@ -552,8 +776,9 @@ function setup() {
   var tokenOk = isRealToken_(String(CONFIG.TELEGRAM_BOT_TOKEN || '').trim());
   var chatOk = isRealChatId_(String(CONFIG.TELEGRAM_CHAT_ID || '').trim());
 
-  console.log('=== 상담 접수 API 설정 상태 ===');
+  console.log('=== 상담 접수 API 설정 상태 (v1.1.0) ===');
   console.log('시트: ' + sheet.getName() + ' / 현재 ' + Math.max(0, sheet.getLastRow() - 1) + '건');
+  console.log('컬럼: ' + SHEET_HEADERS.join(' | '));
   console.log('관리자 키: ' + (CONFIG.ADMIN_KEY === 'change-this-admin-key' ? '⚠ 기본값 (꼭 변경 권장)' : '설정됨'));
   console.log('텔레그램 토큰: ' + (tokenOk ? '설정됨' : '⚠ 미설정 (알림 건너뜀)'));
   console.log('텔레그램 chat_id: ' + (chatOk ? '설정됨' : '⚠ 미설정 (알림 건너뜀)'));
@@ -580,10 +805,13 @@ function testSubmit() {
       contents: JSON.stringify({
         name: '테스트고객',
         phone: '010-0000-0000',
+        email: 'test@example.com',
+        template: '01-clinic-beauty.html',
         category: '랜딩페이지 제작',
-        budget: '300만원',
+        budget: '300만원대',
         memo: 'testSubmit() 으로 생성된 테스트 접수입니다. 삭제해도 됩니다.',
-        source: 'apps-script-test'
+        source: 'apps-script-test',
+        fields: { '관심 시술': '보톡스 · 필러', '희망 상담 시간': '평일 오후' }
       })
     },
     parameter: {}
@@ -593,7 +821,7 @@ function testSubmit() {
   return out.getContent();
 }
 
-/** 스프레드시트 메뉴 (이 스크립트가 시트에 연결된 경우) */
+/** 스프레드시트 메뉴 (이 스크립트가 시트에 붙어 있는 경우) */
 function onOpen() {
   try {
     SpreadsheetApp.getUi()
